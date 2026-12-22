@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Member ships — hangar preview</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#ecf1f0;background:#101820}
+*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}header,footer{position:absolute;left:24px;right:24px;pointer-events:none}header{top:22px}h1{font-size:24px;font-weight:550;margin:4px 0 6px;letter-spacing:-.04em}p{font-size:13px;color:#afc2ca;line-height:1.5;margin:0}.eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#9dd9d1}nav,.tools{display:flex;flex-wrap:wrap;gap:7px;pointer-events:auto;margin-top:13px}button,select,label{font:inherit;font-size:12px}button,select{border:1px solid #647986;color:#e2eeed;background:#15232de8;border-radius:4px;padding:8px 11px;cursor:pointer}button:hover{background:#304651}button[aria-pressed=true]{border-color:#a6e4d7;color:#b3f1de;background:#25423f}button:disabled{opacity:.4;cursor:wait}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #f6cd7e;outline-offset:3px}label{display:flex;align-items:center;gap:8px;color:#c9d5d9;background:#15232de8;padding:4px 9px;border-radius:4px}input[type=range]{width:115px;accent-color:#9edbcf}footer{bottom:20px;display:flex;align-items:end;justify-content:space-between;gap:14px}footer p{background:#101b24ec;border:1px solid #3d5360;border-radius:4px;padding:11px 14px;max-width:65ch}#status[data-error=true]{color:#ffb9a4}#checks{display:block;font-size:11px;color:#b6d7c9;margin-top:4px}.swatch{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--color)}noscript{position:absolute;top:140px;left:24px;color:#ffb9a4}@media(max-width:650px){header,footer{left:12px;right:12px}header{top:12px}h1{font-size:19px}.eyebrow{font-size:9px}nav,.tools{gap:5px;margin-top:8px}button,select{padding:7px}footer{bottom:12px}footer p{padding:8px;font-size:11px}footer .hint{display:none}#seeds button{padding:6px 8px}.tools label{padding:3px 6px}input[type=range]{width:72px}}
+</style>
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+ "three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+ "three/tsl":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+ "@dgreenheck/ez-tree":"https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Eight personal spaceplanes parked in a row. Drag to orbit; scroll to zoom."></canvas>
+<header>
+<p class="eyebrow">Tribe station / fleet study 05</p>
+<h1>A berth of your own.</h1>
+<p>Eight members. Eight ships. Select a hull to inspect its details.</p>
+<nav aria-label="Camera views">
+<button data-view="fleet" aria-pressed="true" disabled>Hangar</button>
+<button data-view="ship" aria-pressed="false" disabled>Selected ship</button>
+<button data-view="aft" aria-pressed="false" disabled>Engines</button>
+<button data-view="doors" aria-pressed="false" disabled>Dock doors</button>
+</nav>
+<nav id="seeds" aria-label="Select a ship"></nav>
+<div class="tools">
+<label>Detail <select id="tier" disabled><option value="high">High</option><option value="low">Low</option></select></label>
+<button id="gear" aria-pressed="true" disabled>Gear: down</button>
+<button id="motion" aria-pressed="true" disabled>Doors: cycling</button>
+<label>Opening <input id="opening" aria-label="Door opening" type="range" min="0" max="1" step="0.01" value="0" disabled></label>
+<button id="verify" disabled>Check geometry</button>
+</div>
+</header>
+<footer>
+<p><span id="status" role="status">Preparing the hangar…</span><span id="checks" role="status"></span></p>
+<p class="hint">Drag to orbit · Scroll to zoom<br>Noses face +Z · Dimensions in meters</p>
+</footer>
+<noscript>JavaScript is required to display the spacecraft.</noscript>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeShip, makeBayDoors } from '../public/js/ships.js';
+
+const status = document.querySelector('#status');
+const checks = document.querySelector('#checks');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const colors = ['#72c6bd','#d49b68','#9daed9','#bd7784','#b8bd79','#83b3cb','#d1c1a2','#91ab96'];
+const glow = (color, intensity = 1.8) => new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(intensity),toneMapped:false});
+
+function measure(root) {
+  let triangles=0,drawCalls=0,finite=true;
+  root.traverse(object=>{
+    if (!object.isMesh) return;
+    const geometry=object.geometry;
+    triangles+=(geometry.index?.count ?? geometry.attributes.position.count)/3;
+    drawCalls+=Array.isArray(object.material)?geometry.groups.length:1;
+    for (const attribute of Object.values(geometry.attributes)) {
+      if (!attribute.array.every(Number.isFinite)) finite=false;
+    }
+  });
+  const bounds=new THREE.Box3().setFromObject(root);
+  return {triangles,drawCalls,finite,minY:bounds.min.y,size:bounds.getSize(new THREE.Vector3()).toArray()};
+}
+function dispose(root) {
+  const materials=new Set();
+  root.traverse(object=>{
+    if (!object.isMesh) return;
+    object.geometry.dispose();
+    for (const material of Array.isArray(object.material)?object.material:[object.material]) materials.add(material);
+  });
+  materials.forEach(material=>material.dispose());
+}
+
+try {
+  const renderer=new THREE.WebGPURenderer({canvas:document.querySelector('#view'),antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.setSize(innerWidth,innerHeight,false);
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.05;
+  await renderer.init();
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color('#101820');
+  scene.fog=new THREE.Fog('#101820',95,180);
+  const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,0.1,600);
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=!reducedMotion.matches;
+  controls.minDistance=5;
+  controls.maxDistance=350;
+  controls.maxPolarAngle=Math.PI*0.49;
+  const room=new RoomEnvironment();
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  const environment=pmrem.fromScene(room,0.04);
+  scene.environment=environment.texture;
+  scene.environmentIntensity=0.75;
+  room.dispose();
+  pmrem.dispose();
+  scene.add(new THREE.HemisphereLight('#c5e1ec','#2f3235',1.8));
+  const key=new THREE.DirectionalLight('#fff0d7',3.1);
+  key.position.set(-20,28,20);
+  scene.add(key);
+  const rim=new THREE.DirectionalLight('#b5dbff',1.8);
+  rim.position.set(18,14,-20);
+  scene.add(rim);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,140),new THREE.MeshStandardMaterial({color:'#29343b',roughness:0.76,metalness:0.18}));
+  floor.rotation.x=-Math.PI/2;
+  floor.position.y=-0.015;
+  scene.add(floor);
+  const deckMarks=new THREE.Group();
+  const markMat=new THREE.MeshBasicMaterial({color:'#65746e'});
+  for(let i=0;i<8;i++) {
+    const x=(i-3.5)*7.8;
+    for(const side of [-1,1]) {
+      const line=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.008,11),markMat);
+      line.position.set(x+side*3.47,0.005,3);
+      deckMarks.add(line);
+    }
+    const stop=new THREE.Mesh(new THREE.BoxGeometry(6.94,0.008,0.035),markMat);
+    stop.position.set(x,0.005,8.5);
+    deckMarks.add(stop);
+    // A soft, static contact patch keeps the preview inexpensive; excluded from ship budgets.
+    const patch=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:'#101820',transparent:true,opacity:0.4,depthWrite:false}));
+    patch.rotation.x=-Math.PI/2;
+    patch.scale.set(2.8,4.1,1);
+    patch.position.set(x,0.002,2.2);
+    deckMarks.add(patch);
+  }
+  scene.add(deckMarks);
+  const doors=makeBayDoors(THREE,{radius:9,glow});
+  doors.position.set(0,10.3,-14);
+  scene.add(doors);
+  const fleet=new THREE.Group();
+  scene.add(fleet);
+  let ships=[],budgets=[],tier='high',selected=3,view='fleet',gearDown=true;
+  let cycling=!reducedMotion.matches,phase=0,previousTime=0;
+  const motionButton=document.querySelector('#motion');
+  const opening=document.querySelector('#opening');
+
+  function report() {
+    const budget=budgets[selected];
+    status.dataset.error=String(!budget.finite || budget.triangles>8000 || budget.drawCalls>8);
+    status.textContent='Ship '+(selected+1)+' · '+tier+' · '+budget.triangles.toLocaleString()+' triangles · '+budget.drawCalls+' mesh draws · '+budget.size.map(n=>n.toFixed(2)).join(' × ')+' m (W/H/L).';
+  }
+  function buildFleet() {
+    for(const ship of ships){fleet.remove(ship);dispose(ship);}
+    ships=colors.map((color,i)=>makeShip(THREE,{color,seed:i+1,glow,tier}));
+    budgets=ships.map(measure);
+    ships.forEach((ship,i)=>{
+      ship.position.set((i-3.5)*7.8,gearDown?0:1.4,3);
+      ship.userData.gear.visible=gearDown;
+      fleet.add(ship);
+    });
+    report();
+  }
+  function setView(name) {
+    view=name;
+    const x=(selected-3.5)*7.8;
+    const views={
+      fleet:{position:[27,30,54],target:[0,3,0]},
+      ship:{position:[x+8.4,6.2,13.8],target:[x,1.25,2.8]},
+      aft:{position:[x-7.4,4.7,-8.4],target:[x,1.25,1.5]},
+      doors:{position:[18,16,17],target:[0,10.3,-14]}
+    };
+    camera.position.fromArray(views[name].position);
+    controls.target.fromArray(views[name].target);
+    if(name==='fleet') camera.position.sub(controls.target).multiplyScalar(Math.max(1,1.5/camera.aspect)).add(controls.target);
+    controls.update();
+    document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===name)));
+  }
+  function updateMotion() {
+    motionButton.textContent=cycling?'Doors: cycling':'Doors: paused';
+    motionButton.setAttribute('aria-pressed',String(cycling));
+  }
+  colors.forEach((color,i)=>{
+    const button=document.createElement('button');
+    const swatch=document.createElement('span');
+    swatch.className='swatch';
+    swatch.style.setProperty('--color',color);
+    button.append(swatch,document.createTextNode(String(i+1).padStart(2,'0')));
+    button.setAttribute('aria-label','Inspect ship '+(i+1));
+    button.setAttribute('aria-pressed',String(i===selected));
+    button.addEventListener('click',()=>{
+      selected=i;
+      document.querySelectorAll('#seeds button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+      report();setView('ship');
+    });
+    document.querySelector('#seeds').append(button);
+  });
+  document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
+  document.querySelector('#tier').addEventListener('change',event=>{tier=event.target.value;buildFleet();});
+  document.querySelector('#gear').addEventListener('click',event=>{
+    gearDown=!gearDown;
+    ships.forEach(ship=>{ship.userData.gear.visible=gearDown;ship.position.y=gearDown?0:1.4;});
+    event.target.textContent=gearDown?'Gear: down':'Gear: retracted';
+    event.target.setAttribute('aria-pressed',String(gearDown));
+  });
+  motionButton.addEventListener('click',()=>{cycling=!cycling;updateMotion();});
+  opening.addEventListener('input',()=>{cycling=false;doors.userData.setOpen(Number(opening.value));updateMotion();});
+
+  function checkGeometry() {
+    const results=[],failures=[];
+    const assert=(test,message)=>{if(!test)failures.push(message);};
+    for(const detail of ['high','low']) for(let seed=1;seed<=20;seed++) {
+      const ship=makeShip(THREE,{seed,tier:detail,glow});
+      const measured=measure(ship);
+      const prefix=detail+' seed '+seed+': ';
+      assert(measured.finite,prefix+'non-finite geometry');
+      assert(measured.triangles<=(detail==='low'?4200:8000),prefix+'triangle budget');
+      assert(measured.drawCalls<=(detail==='low'?5:8),prefix+'draw-call budget');
+      assert(Math.abs(measured.minY)<0.00001,prefix+'floor contact');
+      assert(measured.size[0]>5.5 && measured.size[0]<6.6,prefix+'wingspan');
+      assert(measured.size[1]>2.3 && measured.size[1]<2.9,prefix+'height');
+      assert(measured.size[2]>8.5 && measured.size[2]<9.5,prefix+'length');
+      assert(ship.userData.gear.isGroup && ship.userData.gear.parent===ship,prefix+'gear API');
+      assert(ship.userData.exhaust.length===2 && ship.userData.exhaust.every(mesh=>mesh.isMesh && mesh.parent===ship),prefix+'exhaust API');
+      results.push({seed,tier:detail,...measured});
+      dispose(ship);
+    }
+    const first=makeShip(THREE,{seed:7}),again=makeShip(THREE,{seed:7});
+    const positions=root=>{const values=[];root.traverse(object=>{if(object.isMesh)values.push(object.geometry.attributes.position.array);});return values;};
+    const a=positions(first),b=positions(again);
+    assert(a.length===b.length && a.every((values,i)=>values.length===b[i].length && values.every((v,j)=>v===b[i][j])),'seed reproducibility');
+    dispose(first);dispose(again);
+    const original=doors.userData.open;
+    const halves=doors.children.filter(object=>object.isGroup);
+    doors.userData.setOpen(1);
+    doors.updateMatrixWorld(true);
+    assert(new THREE.Box3().setFromObject(halves[0]).max.x<-9,'port door clearance');
+    assert(new THREE.Box3().setFromObject(halves[1]).min.x>9,'starboard door clearance');
+    doors.userData.setOpen(-1);assert(doors.userData.open===0,'closed clamp');
+    doors.userData.setOpen(2);assert(doors.userData.open===1,'open clamp');
+    doors.userData.setOpen(NaN);assert(doors.userData.open===0,'non-finite opening');
+    doors.userData.setOpen(original);
+    const summary={passed:failures.length===0,failures,ships:results,doors:measure(doors)};
+    window.__shipsPreview.validation=summary;
+    checks.textContent=summary.passed?'Passed: 40 builds, seed repeatability, dimensions, budgets, gear/exhaust, and door clearance.':'Failed: '+failures.join('; ');
+    return summary;
+  }
+  document.querySelector('#verify').addEventListener('click',checkGeometry);
+  buildFleet();setView('fleet');updateMotion();
+  renderer.setAnimationLoop(time=>{
+    const delta=previousTime?Math.min((time-previousTime)/1000,0.05):0;
+    previousTime=time;
+    if(cycling && !document.hidden){phase+=delta;doors.userData.setOpen((1-Math.cos(phase*0.55))/2);opening.value=String(doors.userData.open);}
+    controls.update();renderer.render(scene,camera);
+  });
+  reducedMotion.addEventListener('change',()=>{controls.enableDamping=!reducedMotion.matches;if(reducedMotion.matches){cycling=false;updateMotion();}});
+  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);if(view==='fleet')setView('fleet');});
+  document.querySelectorAll('button,select,input').forEach(control=>control.disabled=false);
+  window.__shipsPreview={renderer,scene,camera,controls,fleet,doors,get ships(){return ships;},get budgets(){return budgets;},measure,checkGeometry};
+} catch(error) {
+  status.dataset.error='true';status.textContent='Preview failed: '+error.message;console.error(error);
+}
+</script>
+</body>
+</html>

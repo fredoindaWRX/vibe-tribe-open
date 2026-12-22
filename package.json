@@ -1,0 +1,26 @@
+{
+  "name": "lantern-tribe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node tools/fetch_hd.mjs",
+    "postinstall": "node tools/slim.mjs",
+    "seed": "node src/seed.mjs --reset",
+    "test:layout": "node tests/room_layout_check.mjs",
+    "test:transit": "node tests/transit_check.mjs",
+    "test:audio": "node tests/audio_check.mjs && node tests/ambience_check.mjs",
+    "test:habitat": "node tests/habitat_routes_check.mjs && node tests/home_surfaces_check.mjs && node tests/future_plots_check.mjs && node tests/home_interiors_check.mjs && node tests/roof_gardens_check.mjs && node tests/waterways_check.mjs && node tests/monorail_check.mjs",
+    "test": "node tests/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "pdf-lib": "^1.17.1",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  }
+}

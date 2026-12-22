@@ -1,0 +1,488 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 1434,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 462,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 10833,
+      "normalized": false,
+      "byteOffset": 2868,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 2559,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 1128,
+      "normalized": false,
+      "byteOffset": 24534,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 384,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 462,
+      "max": [
+        32767,
+        1948,
+        18162
+      ],
+      "min": [
+        -32767,
+        -1948,
+        -18162
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 4
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 462,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 5
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 2559,
+      "max": [
+        32767,
+        12781,
+        16213
+      ],
+      "min": [
+        -32767,
+        -12781,
+        -16213
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 6
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 2559,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 7
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 384,
+      "max": [
+        8713,
+        32767,
+        25707
+      ],
+      "min": [
+        -8713,
+        -32767,
+        -25707
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 8
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 384,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 9
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 26790,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 4899,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 13395
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 26792,
+      "byteLength": 1848,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 4900,
+          "byteLength": 967,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 462
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 28640,
+      "byteLength": 10236,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 5868,
+          "byteLength": 5179,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 2559
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 38876,
+      "byteLength": 1536,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 11048,
+          "byteLength": 797,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 384
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 40412,
+      "byteLength": 3696,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 11848,
+          "byteLength": 2200,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 462
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 44108,
+      "byteLength": 1848,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 14048,
+          "byteLength": 1477,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 462
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 45956,
+      "byteLength": 20472,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 15528,
+          "byteLength": 12038,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 2559
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 66428,
+      "byteLength": 10236,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 27568,
+          "byteLength": 7313,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 2559
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 76664,
+      "byteLength": 3072,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 34884,
+          "byteLength": 2138,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 384
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 79736,
+      "byteLength": 1536,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 37024,
+          "byteLength": 963,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 384
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "wooden_crate_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/wooden_crate_01_nor_gl_1k.webp"
+    },
+    {
+      "name": "wooden_crate_01_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/wooden_crate_01_diff_1k.webp"
+    },
+    {
+      "name": "wooden_crate_01_metal-wooden_crate_01_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/wooden_crate_01_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "wooden_crate_01.bin",
+      "byteLength": 37988
+    },
+    {
+      "byteLength": 81272,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "wooden_crate_01",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cube.005",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 6,
+            "TEXCOORD_0": 7
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    },
+    {
+      "name": "Cube.020",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 3,
+            "POSITION": 8,
+            "TEXCOORD_0": 9
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 2
+        }
+      ]
+    },
+    {
+      "name": "Cube.001",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 5,
+            "POSITION": 10,
+            "TEXCOORD_0": 11
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "wooden_crate_01_lid",
+      "translation": [
+        0,
+        0.32050737738609314,
+        0
+      ],
+      "scale": [
+        0.3539096713066101,
+        0.3539096713066101,
+        0.3539096713066101
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "wooden_crate_01",
+      "translation": [
+        0,
+        0.1530208452604711,
+        0.008658990263938904
+      ],
+      "scale": [
+        0.4126364588737488,
+        0.4126364588737488,
+        0.4126364588737488
+      ],
+      "mesh": 1
+    },
+    {
+      "name": "wooden_crate_01_latch",
+      "translation": [
+        -0.0032135164365172386,
+        0.2874419316649437,
+        0.16917550563812256
+      ],
+      "scale": [
+        0.04834810644388199,
+        0.04834810644388199,
+        0.04834810644388199
+      ],
+      "mesh": 2
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

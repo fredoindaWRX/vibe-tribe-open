@@ -1,0 +1,240 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 12720,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 2828,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 2828,
+      "max": [
+        20082,
+        32767,
+        20082
+      ],
+      "min": [
+        -20082,
+        -32767,
+        -20082
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 2828,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 25440,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 4867,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 12720
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 25440,
+      "byteLength": 11312,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 4868,
+          "byteLength": 5786,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 2828
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 36752,
+      "byteLength": 22624,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 10656,
+          "byteLength": 14388,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 2828
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 59376,
+      "byteLength": 11312,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 25044,
+          "byteLength": 8729,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 2828
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "lightbulb_led_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/lightbulb_led_nor_gl_1k.webp"
+    },
+    {
+      "name": "lightbulb_led_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/lightbulb_led_diff_1k.webp"
+    },
+    {
+      "name": "lightbulb_led_metal-lightbulb_led_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/lightbulb_led_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "lightbulb_led.bin",
+      "byteLength": 33776
+    },
+    {
+      "byteLength": 70688,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "lightbulb_led",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Mesh.001",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "lightbulb_led",
+      "translation": [
+        9.313225746154785e-10,
+        0.03444899059832096,
+        0
+      ],
+      "scale": [
+        0.050125597044825554,
+        0.050125597044825554,
+        0.050125597044825554
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

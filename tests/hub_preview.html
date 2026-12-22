@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanford torus — hub hardware preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1018;--panel:#111c28ee;--line:#51677e;--text:#edf3f7;--muted:#a9bccd;--accent:#f4c88d;--hover:#24384c;--focus:#9de2f5;--error:#ffb2a4;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:clip;background:var(--bg);color:var(--text);font-family:var(--font)}body{height:100dvh}canvas{display:block;width:100%;height:100%;touch-action:none}main{height:100%;position:relative}header,footer{position:absolute;left:max(16px,calc((100% - 1400px)/2));right:max(16px,calc((100% - 1400px)/2));pointer-events:none}header{top:20px}h1{font-size:clamp(20px,3vw,30px);font-weight:600;margin:0 0 5px;overflow-wrap:break-word;min-width:0}p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;pointer-events:auto;width:fit-content;max-width:100%}button{font:inherit;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:9px 12px;cursor:pointer}button:hover{background:var(--hover)}button:active{transform:translateY(1px)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:focus-visible,canvas:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button:disabled{opacity:.5;cursor:wait}footer{bottom:18px;display:flex;gap:12px;align-items:end;justify-content:space-between}footer p{background:var(--panel);border:1px solid var(--line);padding:10px 12px;border-radius:5px;max-width:64ch}#status[data-error=true]{color:var(--error)}noscript{position:absolute;top:140px;left:20px;right:20px;color:var(--error)}@media(max-width:640px){header{top:14px}footer{flex-direction:column;align-items:start;bottom:12px}footer p{font-size:12px}nav{gap:5px}button{padding:8px 10px}}@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+ "three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+ "three/tsl":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+ "@dgreenheck/ez-tree":"https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js"}}</script>
+</head>
+<body>
+<main aria-label="Interactive Stanford torus hub preview">
+<canvas id="view" tabindex="0" aria-label="Three-dimensional hub hardware. Drag to orbit, scroll to zoom."></canvas>
+<header>
+<h1>Stanford torus hub</h1>
+<p>Inspect the rotating hub and its fixed mirror, fabrication sphere, and cap.</p>
+<nav aria-label="Preview controls">
+<button data-view="overview" aria-pressed="true" disabled>Overview</button>
+<button data-view="docking" aria-pressed="false" disabled>Docking</button>
+<button data-view="fabrication" aria-pressed="false" disabled>Fabrication</button>
+<button data-view="primary" aria-pressed="false" disabled>Primary mirror</button>
+<button id="spin" aria-pressed="false" disabled>Spin demo: off</button>
+</nav>
+</header>
+<footer>
+<p id="status" role="status">Preparing the procedural preview…</p>
+<p>Drag to orbit. Scroll to zoom.<br>Faint ring and hub show reference context.</p>
+</footer>
+<noscript>JavaScript is required for this 3D preview.</noscript>
+</main>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { hubKit } from '../public/js/hub.js';
+
+const canvas = document.querySelector('#view');
+const status = document.querySelector('#status');
+const buttons = [...document.querySelectorAll('button')];
+const RING_R = 200;
+const center = new THREE.Vector3(0, RING_R, 0);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+try {
+  const renderer = new THREE.WebGPURenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  await renderer.init();
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0a1018);
+  const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.2, 4000);
+  camera.up.set(0, 1, 0);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = !reducedMotion.matches;
+  controls.dampingFactor = 0.09;
+  controls.minDistance = 18;
+  controls.maxDistance = 1700;
+
+  const room = new RoomEnvironment();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const environment = pmrem.fromScene(room, 0.04);
+  scene.environment = environment.texture;
+  scene.environmentIntensity = 1.1;
+  room.dispose();
+  pmrem.dispose();
+  scene.add(new THREE.HemisphereLight(0xbdd8ef, 0x292d36, 1.6));
+  const sun = new THREE.DirectionalLight(0xffe4bf, 3.2);
+  sun.position.set(180, 450, 180);
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0x98c8ff, 1.2);
+  fill.position.set(-230, 120, -340);
+  scene.add(fill);
+
+  const shellMat = new THREE.MeshPhysicalMaterial({ color: 0xd9d5cc, metalness: 0.25, roughness: 0.38, clearcoat: 0.3 });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x72b8d6, metalness: 0.22, roughness: 0.12, clearcoat: 1 });
+  const glow = (color, intensity = 1.8) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), toneMapped: false });
+  const kit = hubKit(THREE, { RING_R, shellMat, glassMat, glow });
+  const fixed = kit.userData.fixed;
+  if (!fixed?.isGroup) throw new Error('hubKit must expose its fixed child group.');
+  scene.add(kit);
+  // Geometry is already in ring-world coordinates. Reparent the fixed child before spinning the kit.
+  scene.add(fixed);
+
+  const context = new THREE.Group();
+  context.name = 'Reference context (excluded from kit budget)';
+  const reference = new THREE.MeshBasicMaterial({ color: 0x647b91, wireframe: true, transparent: true, opacity: 0.19, depthWrite: false });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.6, 3, 128), reference);
+  ring.position.copy(center);
+  context.add(ring);
+  const profile = [[0,-30],[14,-30],[20,-24],[22,-8],[22,8],[20,24],[14,30],[0,30]].map(([r,z]) => new THREE.Vector2(r,z));
+  const ghostHub = new THREE.Mesh(new THREE.LatheGeometry(profile, 24).rotateX(Math.PI / 2).translate(0, RING_R, 0), reference);
+  context.add(ghostHub);
+  scene.add(context);
+
+  const budget = { triangles: 0, meshBatches: 0 };
+  for (const root of [kit, fixed]) root.traverse(object => {
+    if (!object.isMesh || !object.geometry) return;
+    const geometry = object.geometry;
+    const instances = object.isInstancedMesh ? object.count : 1;
+    budget.triangles += (geometry.index?.count ?? geometry.attributes.position.count) / 3 * instances;
+    budget.meshBatches += Array.isArray(object.material) ? geometry.groups.length : 1;
+  });
+  const withinBudget = budget.triangles < 150000 && budget.meshBatches <= 30;
+  status.dataset.error = String(!withinBudget);
+  status.textContent = Math.round(budget.triangles).toLocaleString() + ' triangles / ' + budget.meshBatches + ' mesh batches. Reference context excluded.';
+
+  const views = {
+    overview: { position: [470, 475, 440], target: [0, 200, -95] },
+    docking: { position: [90, 275, 145], target: [0, 200, 60] },
+    fabrication: { position: [170, 300, -180], target: [0, 200, -107] },
+    primary: { position: [-230, 330, -70], target: [0, 200, -260] }
+  };
+  function setView(name) {
+    const view = views[name];
+    camera.position.fromArray(view.position);
+    controls.target.fromArray(view.target);
+    camera.lookAt(controls.target);
+    controls.update();
+    for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === name));
+  }
+  for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => setView(button.dataset.view));
+  setView('overview');
+
+  let spinning = false, angle = 0, previousTime = 0;
+  const spinButton = document.querySelector('#spin');
+  spinButton.addEventListener('click', () => {
+    spinning = !spinning;
+    spinButton.setAttribute('aria-pressed', String(spinning));
+    spinButton.textContent = 'Spin demo: ' + (spinning ? 'on' : 'off');
+  });
+  const toCenter = new THREE.Matrix4().makeTranslation(0, RING_R, 0);
+  const fromCenter = new THREE.Matrix4().makeTranslation(0, -RING_R, 0);
+  const rotation = new THREE.Matrix4();
+  kit.matrixAutoUpdate = false;
+  // Explicitly requested motion only. The fixed sibling never receives this matrix.
+  renderer.setAnimationLoop(time => {
+    const dt = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
+    previousTime = time;
+    if (spinning && !reducedMotion.matches) {
+      angle += dt * Math.PI * 2 / 60;
+      kit.matrix.copy(toCenter).multiply(rotation.makeRotationZ(angle)).multiply(fromCenter);
+      kit.matrixWorldNeedsUpdate = true;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+  reducedMotion.addEventListener('change', () => { controls.enableDamping = !reducedMotion.matches; });
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight, false);
+  });
+  for (const button of buttons) button.disabled = false;
+  if (reducedMotion.matches) spinButton.title = 'Motion follows your reduced-motion preference.';
+  window.__hubPreview = { kit, fixed, renderer, scene, camera, controls, context, budget, setView };
+} catch (error) {
+  status.dataset.error = 'true';
+  status.textContent = 'Preview failed: ' + error.message;
+  console.error(error);
+}
+</script>
+</body>
+</html>

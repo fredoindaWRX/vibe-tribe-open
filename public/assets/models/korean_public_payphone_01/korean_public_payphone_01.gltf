@@ -1,0 +1,239 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 28761,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 7655,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 7655,
+      "max": [
+        17738,
+        32767,
+        13313
+      ],
+      "min": [
+        -17738,
+        -32767,
+        -13313
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 7655,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 57522,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 10762,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 28761
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 57524,
+      "byteLength": 30620,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 10764,
+          "byteLength": 21060,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 7655
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 88144,
+      "byteLength": 61240,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 31824,
+          "byteLength": 33147,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 7655
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 149384,
+      "byteLength": 30620,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 64972,
+          "byteLength": 22572,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 7655
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "korean_public_payphone_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/korean_public_payphone_01_nor_gl_1k.webp"
+    },
+    {
+      "name": "korean_public_payphone_01_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/korean_public_payphone_01_diff_1k.webp"
+    },
+    {
+      "name": "korean_public_payphone_01_metal-korean_public_payphone_01_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/korean_public_payphone_01_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "korean_public_payphone_01.bin",
+      "byteLength": 87544
+    },
+    {
+      "byteLength": 180004,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "korean_public_payphone_01",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "메쉬",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "korean_public_payphone_01",
+      "translation": [
+        -0.05584881531414535,
+        0.36799731052581236,
+        0.04288591289030208
+      ],
+      "scale": [
+        0.3697986171970304,
+        0.3697986171970304,
+        0.3697986171970304
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

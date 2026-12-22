@@ -1,0 +1,240 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 4278,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 1546,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 1546,
+      "max": [
+        31839,
+        32767,
+        27891
+      ],
+      "min": [
+        -31839,
+        -32767,
+        -27891
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 1546,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 8556,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 1516,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 4278
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 8556,
+      "byteLength": 6184,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 1516,
+          "byteLength": 1803,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 1546
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 14740,
+      "byteLength": 12368,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3320,
+          "byteLength": 7079,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 1546
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 27108,
+      "byteLength": 6184,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 10400,
+          "byteLength": 4915,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 1546
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "television_02_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/television_02_nor_gl_1k.webp"
+    },
+    {
+      "name": "television_02_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/television_02_diff_1k.webp"
+    },
+    {
+      "name": "television_02_metal-television_02_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/television_02_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "television_02.bin",
+      "byteLength": 15316
+    },
+    {
+      "byteLength": 33292,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "television_02",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cube.001",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "television_02",
+      "translation": [
+        -0.0018344968557357788,
+        0.20570738762523388,
+        -0.053194284439086914
+      ],
+      "scale": [
+        0.2057073846468761,
+        0.2057073846468761,
+        0.2057073846468761
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

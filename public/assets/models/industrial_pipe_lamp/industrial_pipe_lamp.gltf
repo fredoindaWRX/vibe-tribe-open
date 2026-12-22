@@ -1,0 +1,546 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 11343,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 3774,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 2508,
+      "normalized": false,
+      "byteOffset": 22686,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 576,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 546,
+      "normalized": false,
+      "byteOffset": 27702,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 144,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 3774,
+      "max": [
+        16466,
+        32767,
+        23582
+      ],
+      "min": [
+        -16466,
+        -32767,
+        -23582
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 4
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 3774,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 5
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 576,
+      "max": [
+        23886,
+        31671,
+        32767
+      ],
+      "min": [
+        -23886,
+        -31671,
+        -32767
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 6
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 576,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 7
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 144,
+      "max": [
+        11841,
+        32767,
+        13341
+      ],
+      "min": [
+        -11841,
+        -32767,
+        -13341
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 8
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 144,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 9
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 28794,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 5251,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 14397
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 28796,
+      "byteLength": 15096,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 5252,
+          "byteLength": 5251,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 3774
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 43892,
+      "byteLength": 2304,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 10504,
+          "byteLength": 1031,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 576
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 46196,
+      "byteLength": 576,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 11536,
+          "byteLength": 275,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 144
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 46772,
+      "byteLength": 30192,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 11812,
+          "byteLength": 17458,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 3774
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 76964,
+      "byteLength": 15096,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 29272,
+          "byteLength": 10881,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 3774
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 92060,
+      "byteLength": 4608,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 40156,
+          "byteLength": 3206,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 576
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 96668,
+      "byteLength": 2304,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 43364,
+          "byteLength": 1722,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 576
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 98972,
+      "byteLength": 1152,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 45088,
+          "byteLength": 833,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 144
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 100124,
+      "byteLength": 576,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 45924,
+          "byteLength": 444,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 144
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 2,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 3,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "industrial_pipe_lamp_emission",
+      "mimeType": "image/webp",
+      "uri": "textures/industrial_pipe_lamp_emission_1k.webp"
+    },
+    {
+      "name": "industrial_pipe_lamp_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/industrial_pipe_lamp_nor_gl_1k.webp"
+    },
+    {
+      "name": "industrial_pipe_lamp_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/industrial_pipe_lamp_diff_1k.webp"
+    },
+    {
+      "name": "industrial_pipe_lamp_metal-industrial_pipe_lamp_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/industrial_pipe_lamp_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "industrial_pipe_lamp.bin",
+      "byteLength": 46368
+    },
+    {
+      "byteLength": 100700,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "industrial_pipe_lamp",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 3
+        }
+      },
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "emissiveTexture": {
+        "index": 1
+      },
+      "normalTexture": {
+        "index": 2
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 82.4000015258789
+        }
+      }
+    },
+    {
+      "name": "industrial_pipe_lamp_glass",
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.20000000298023224
+        ],
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 3
+        }
+      },
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "emissiveTexture": {
+        "index": 1
+      },
+      "normalTexture": {
+        "index": 2
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 82.4000015258789
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Vert.002",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 6,
+            "TEXCOORD_0": 7
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    },
+    {
+      "name": "Roundcube.005",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 3,
+            "POSITION": 8,
+            "TEXCOORD_0": 9
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 2
+        }
+      ]
+    },
+    {
+      "name": "Vert.001",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 5,
+            "POSITION": 10,
+            "TEXCOORD_0": 11
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "industrial_pipe_lamp",
+      "translation": [
+        -1.862645149230957e-8,
+        0.18207459151744843,
+        0.004421659410581924
+      ],
+      "scale": [
+        0.1820746809244156,
+        0.1820746809244156,
+        0.1820746809244156
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "industrial_pipe_lamp_bulb",
+      "translation": [
+        1.862645149230957e-9,
+        0.29960831720381975,
+        0.06191923376172781
+      ],
+      "scale": [
+        0.03009658958762884,
+        0.03009658958762884,
+        0.03009658958762884
+      ],
+      "mesh": 1
+    },
+    {
+      "name": "industrial_pipe_lamp_switch",
+      "translation": [
+        0,
+        0.09012359788175672,
+        0.02393573895096779
+      ],
+      "scale": [
+        0.008836101391352713,
+        0.008836101391352713,
+        0.008836101391352713
+      ],
+      "mesh": 2
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_materials_emissive_strength",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vibe Tribe — a world where any business can open a room</title>
+<meta name="description" content="A growing isometric world. Businesses open rooms through MCP, an API key, or a PDF and a transparent PNG.">
+<meta name="theme-color" content="#cfe0ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2C06B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 21V11a7 7 0 0 1 14 0v10 M9 21v-9a3 3 0 0 1 6 0v9 M3 21h18'/%3E%3C/svg%3E">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css" rel="stylesheet">
+<link href="/css/app.css" rel="stylesheet">
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+ "three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+ "three/tsl":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+ "@dgreenheck/ez-tree":"https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js"}}</script>
+</head>
+<body>
+<canvas id="world" aria-label="World map. Drag to pan, scroll or pinch to zoom."></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div id="labels" aria-label="Rooms"></div>
+
+<header class="top hud">
+  <a class="brand" href="/" aria-label="Vibe Tribe home">
+    <span class="mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11a7 7 0 0 1 14 0v10 M9 21v-9a3 3 0 0 1 6 0v9 M3 21h18"/></svg></span>
+    <span><b>Vibe Tribe</b><small>World map</small></span>
+  </a>
+  <div class="right">
+    <span class="pill" id="active" title="People on the map right now"><i class="dot"></i><span>1 active</span></span>
+    <button class="btn walkBtn" id="walkIn" type="button" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M9 21l2-6 3 3v3 M7 12l3-4h4l2 4 2 1 M11 15l1-7"/></svg><span>Walk in</span></button>
+    <button class="btn" id="mEdit" type="button" hidden title="Developer editor: move things around (Ctrl+Shift+E)">Edit</button>
+    <button class="btn pri" id="openDash" type="button">Open a room</button>
+    <button class="btn icon" id="acct" type="button" aria-label="Your account" hidden><span id="acctI">?</span></button>
+  </div>
+</header>
+
+<aside class="ringinfo hud" id="ringInfo" aria-label="About the station">
+  <h3>Tribe Station</h3>
+  <p>A compact, explorable Stanford torus inspired by NASA's 1975 summer study: a rotating ring of homes, gardens and farms, linked to a central hub.</p>
+  <ul>
+    <li><b>6 sections</b>, homes and farms taking turns, one spoke in each</li>
+    <li><b>Farms</b>: grain, vegetables and soy, fish ponds that clean the water, animal pasture</li>
+    <li><b>Homes</b>: terraced houses with roof gardens up both walls, parks, fruit orchards</li>
+    <li><b>Hub</b>: mirrors bounce sunlight into the ring; docking port north, fabrication sphere south</li>
+    <li><b>Tribe Center</b>: every business room, each yard dressed for its trade</li>
+  </ul>
+  <button class="btn habitatBtn" id="exploreHabitat" type="button">Explore habitat</button>
+  <small>Walk the river promenades and garden terraces.</small>
+</aside>
+<div class="hint hud" id="hint">Drag to pan · Scroll or pinch to zoom · Tap a mainframe to open a profile</div>
+
+<div class="zoom hud">
+  <button class="btn icon" type="button" id="zOut" aria-label="Zoom out">−</button>
+  <button class="btn icon" type="button" id="zIn" aria-label="Zoom in">+</button>
+  <button class="btn icon" type="button" id="demoBtn" aria-label="Demo tour: loops through everything" title="Demo tour"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></button>
+  <button class="btn icon" type="button" id="aerialBtn" aria-label="Station view: see the whole ring from outside" title="Station view"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="9" ry="4.2"/><ellipse cx="12" cy="12" rx="5" ry="2.2"/><path d="M12 7.8V3 M12 21v-4.8"/></svg></button>
+  <button class="btn icon" type="button" id="zFit" aria-label="Show the whole world"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg></button>
+  <button class="btn icon" type="button" id="gfx" aria-label="Graphics quality"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10 M18 7h2 M4 17h4 M12 17h8 M16 4v6 M10 14v6"/></svg></button>
+</div>
+<div class="card gfxMenu hud" id="gfxMenu" hidden>
+  <b>Graphics</b>
+  <div class="seg" id="tiers"></div>
+  <small id="gfxInfo"></small>
+</div>
+
+<button class="btn chatBtn hud" id="chatBtn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11.5H9.5L5 20v-4H4Z"/></svg><span>Chat</span></button>
+<section class="card chat hud" id="chat" hidden aria-label="Chat">
+  <div id="log" aria-live="polite"></div>
+  <form id="chatForm"><input id="chatIn" maxlength="200" placeholder="Say hi to the tribe…" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+</section>
+
+<div id="toasts" aria-live="polite"></div>
+<section class="walkHud" id="walkHud" aria-label="Inside the station">
+  <div class="miniWrap"><canvas id="mini" aria-label="Station map. Tap to open the full habitat map and travel."></canvas><small id="miniHint">M · full map</small><button type="button" class="wClimate" id="wClimate" title="Climate control">—</button></div>
+  <div class="wFocus card" id="wFocus" hidden><small>Focus</small><b>25:00</b><span>deep work</span></div>
+  <div class="wBar">
+    <button class="btn" id="wExit" type="button" title="Back to the map (Esc)">Map view</button>
+    <button class="btn icon" id="wTour" type="button" title="Tour: how everything works" aria-label="Tour">?</button>
+    <button class="btn icon" id="wLook" type="button" title="Switch look" aria-label="Switch look"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+    <button class="btn" id="wShop" type="button" title="Station store">Store</button>
+    <button class="btn icon" id="wSound" type="button" title="Mute station sound" aria-label="Station sound" aria-pressed="true">🔊</button>
+    <button class="btn icon" id="wSoundSettings" type="button" title="Sound settings" aria-label="Sound settings" aria-controls="wAudioPanel" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <button class="btn icon" id="wId" type="button" title="My station ID" aria-label="My station ID"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18v14H3zM7 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0M6 16a3 3 0 0 1 6 0M14 9h5M14 13h4"/></svg></button>
+    <span id="wEmotes"><button class="btn icon" data-e="wave" type="button" title="Wave">👋</button><button class="btn icon" data-e="cheer" type="button" title="Cheer">🙌</button><button class="btn icon" data-e="agree" type="button" title="Nod">👍</button><button class="btn icon" data-e="dance" type="button" title="Dance">💃</button></span>
+  </div>
+  <section class="card wAudioPanel" id="wAudioPanel" role="dialog" aria-labelledby="wAudioTitle" aria-describedby="wAudioStatus" tabindex="-1" hidden>
+    <header><h3 id="wAudioTitle">Station sound</h3><button class="btn icon" id="wAudioClose" type="button" aria-label="Close sound settings">✕</button></header>
+    <label class="wAudioMusic" for="wMusic"><span><b>Light music</b><small>A quiet soundtrack for exploring</small></span><input id="wMusic" type="checkbox" checked></label>
+    <div class="wAudioVolume"><label for="wVolume">Master volume</label><output id="wVolumeValue" for="wVolume">55%</output><input id="wVolume" type="range" min="0" max="100" step="1" value="55" aria-valuetext="55 percent"></div>
+    <fieldset class="wAudioChannels"><legend>Mix</legend>
+      <div class="wAudioVolume"><label for="wAmbienceVolume">Ambience</label><output id="wAmbienceVolumeValue" for="wAmbienceVolume">100%</output><input id="wAmbienceVolume" type="range" min="0" max="100" step="1" value="100" aria-valuetext="100 percent"></div>
+      <div class="wAudioVolume"><label for="wMusicVolume">Music</label><output id="wMusicVolumeValue" for="wMusicVolume">34%</output><input id="wMusicVolume" type="range" min="0" max="100" step="1" value="34" aria-valuetext="34 percent"></div>
+      <div class="wAudioVolume"><label for="wEffectsVolume">Sound effects</label><output id="wEffectsVolumeValue" for="wEffectsVolume">60%</output><input id="wEffectsVolume" type="range" min="0" max="100" step="1" value="60" aria-valuetext="60 percent"></div>
+    </fieldset>
+    <p id="wAudioStatus" role="status" aria-live="polite">Ambience, footsteps and interactions.</p>
+  </section>
+  <button class="btn pri wAct" id="wAct" type="button" hidden><kbd>E</kbd><span>Sit</span></button>
+  <div class="joy" id="joy" aria-hidden="true"><i></i></div>
+</section>
+<div class="placeBar card hud" id="placeBar" hidden>
+  <span id="placeTxt">Pick an open lot</span>
+  <button class="btn pri" id="placeAuto" type="button">Auto place</button>
+  <button class="btn" id="placeCancel" type="button">Cancel</button>
+</div>
+
+<!-- room profile -->
+<aside class="sheet card" id="profile" aria-label="Room profile" hidden>
+  <button class="btn icon close" type="button" id="pClose" aria-label="Close profile">✕</button>
+  <div class="hero" id="pHero"></div>
+  <div class="pBody">
+    <div class="pHead"><h2 id="pName"></h2><p id="pTag"></p></div>
+    <div class="chips" id="pChips"></div>
+    <p class="desc" id="pDesc"></p>
+    <div class="pFacts" id="pFacts" hidden></div>
+    <div class="actions" id="pActions"></div>
+  </div>
+</aside>
+
+<!-- dashboard -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="dash card" id="dash" role="dialog" aria-modal="true" aria-labelledby="dashTitle" hidden>
+  <header>
+    <div><h2 id="dashTitle">Open a room</h2><p class="sub" id="dashSub">Join, connect your agent, build, pay the listing, submit.</p></div>
+    <button class="btn icon" type="button" id="dClose" aria-label="Close">✕</button>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="tabBody" id="tabBody"></div>
+</section>
+
+<div class="loader" id="loader"><div class="lmark"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path class="draw" d="M5 21V11a7 7 0 0 1 14 0v10 M9 21v-9a3 3 0 0 1 6 0v9 M3 21h18"/></svg></div><b>Vibe Tribe</b><small id="ltxt">Raising Tribe Center…</small>
+  <div class="syscheck"><h4>System check</h4><ul id="sysRows"><li><span>Graphics</span><b>Checking…</b></li></ul>
+    <div class="tierbar" id="tierBar"><div class="tb"><i></i></div><span>Low</span><span>Medium</span><span>High</span><span>Ultra</span></div>
+    <p id="sysVerdict">Runs in any browser with WebGL 2. Best with WebGPU and dedicated graphics.</p>
+    <div class="lbar"><i id="lprog"></i></div><small class="lpct" id="lpct">0%</small></div></div>
+<noscript><p style="padding:20px">Vibe Tribe needs JavaScript and a WebGPU or WebGL 2 browser.</p></noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

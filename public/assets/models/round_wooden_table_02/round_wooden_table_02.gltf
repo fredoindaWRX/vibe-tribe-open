@@ -1,0 +1,240 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 6381,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 2172,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 2172,
+      "max": [
+        32767,
+        30699,
+        32767
+      ],
+      "min": [
+        -32767,
+        -30699,
+        -32767
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 2172,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 12762,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 2284,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 6381
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 12764,
+      "byteLength": 8688,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 2284,
+          "byteLength": 4120,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 2172
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 21452,
+      "byteLength": 17376,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 6404,
+          "byteLength": 9995,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 2172
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 38828,
+      "byteLength": 8688,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 16400,
+          "byteLength": 6624,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 2172
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "round_wooden_table_02_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/round_wooden_table_02_nor_gl_1k.webp"
+    },
+    {
+      "name": "round_wooden_table_02_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/round_wooden_table_02_diff_1k.webp"
+    },
+    {
+      "name": "round_wooden_table_02_metal-round_wooden_table_02_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/round_wooden_table_02_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "round_wooden_table_02.bin",
+      "byteLength": 23024
+    },
+    {
+      "byteLength": 47516,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "round_wooden_table_02",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Plane.006",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "round_wooden_table_02",
+      "translation": [
+        0,
+        0.37304205832515436,
+        0
+      ],
+      "scale": [
+        0.3980890214443207,
+        0.3980890214443207,
+        0.3980890214443207
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

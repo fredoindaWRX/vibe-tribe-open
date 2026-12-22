@@ -1,0 +1,14 @@
+node_modules/
+data/
+.env
+tests/ui_shots/
+*.log
+HANDOFF-ASTRA.md
+HANDOFF-MANUS.md
+HANDOFF-ASTRA-2.md
+HANDOFF-ASTRA-3.md
+HANDOFF-ASTRA-4.md
+HANDOFF-ASTRA-5.md
+public/assets/hd.json
+.deploy/
+HANDOFF-ASTRA-6.md

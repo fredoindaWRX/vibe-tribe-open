@@ -1,0 +1,869 @@
+{
+  "checked_on": "2026-12-05",
+  "assets": {
+    "ArmChair_01": {
+      "name": "Arm Chair 01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "source": "https://polyhaven.com/a/ArmChair_01",
+      "metadata_source": "https://api.polyhaven.com/info/ArmChair_01",
+      "license": "CC0-1.0"
+    },
+    "Sofa_01": {
+      "name": "Sofa 01",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "source": "https://polyhaven.com/a/Sofa_01",
+      "metadata_source": "https://api.polyhaven.com/info/Sofa_01",
+      "license": "CC0-1.0"
+    },
+    "calathea_orbifolia_01": {
+      "name": "Calathea Orbifolia 01",
+      "authors": {
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
+      },
+      "source": "https://polyhaven.com/a/calathea_orbifolia_01",
+      "metadata_source": "https://api.polyhaven.com/info/calathea_orbifolia_01",
+      "license": "CC0-1.0"
+    },
+    "dining_table": {
+      "name": "Dining Table",
+      "authors": {
+        "Aron \u0141yczek": "All"
+      },
+      "source": "https://polyhaven.com/a/dining_table",
+      "metadata_source": "https://api.polyhaven.com/info/dining_table",
+      "license": "CC0-1.0"
+    },
+    "gallinera_chair": {
+      "name": "Gallinera Chair",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "source": "https://polyhaven.com/a/gallinera_chair",
+      "metadata_source": "https://api.polyhaven.com/info/gallinera_chair",
+      "license": "CC0-1.0"
+    },
+    "gallinera_table": {
+      "name": "Gallinera Table",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "source": "https://polyhaven.com/a/gallinera_table",
+      "metadata_source": "https://api.polyhaven.com/info/gallinera_table",
+      "license": "CC0-1.0"
+    },
+    "hanging_industrial_lamp": {
+      "name": "Hanging Industrial Lamp",
+      "authors": {
+        "Kuutti Siitonen": "All"
+      },
+      "source": "https://polyhaven.com/a/hanging_industrial_lamp",
+      "metadata_source": "https://api.polyhaven.com/info/hanging_industrial_lamp",
+      "license": "CC0-1.0"
+    },
+    "industrial_pastic_container": {
+      "name": "Industrial Plastic Container",
+      "authors": {
+        "Galo Benivegna": "All"
+      },
+      "source": "https://polyhaven.com/a/industrial_pastic_container",
+      "metadata_source": "https://api.polyhaven.com/info/industrial_pastic_container",
+      "license": "CC0-1.0"
+    },
+    "industrial_pipe_lamp": {
+      "name": "Industrial Pipe Lamp",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "source": "https://polyhaven.com/a/industrial_pipe_lamp",
+      "metadata_source": "https://api.polyhaven.com/info/industrial_pipe_lamp",
+      "license": "CC0-1.0"
+    },
+    "industrial_storage_cart": {
+      "name": "Industrial Storage Cart",
+      "authors": {
+        "Jule Bielitz": "All"
+      },
+      "source": "https://polyhaven.com/a/industrial_storage_cart",
+      "metadata_source": "https://api.polyhaven.com/info/industrial_storage_cart",
+      "license": "CC0-1.0"
+    },
+    "metal_stool_01": {
+      "name": "Metal Stool 01",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "source": "https://polyhaven.com/a/metal_stool_01",
+      "metadata_source": "https://api.polyhaven.com/info/metal_stool_01",
+      "license": "CC0-1.0"
+    },
+    "metal_stool_02": {
+      "name": "Metal Stool 02",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "source": "https://polyhaven.com/a/metal_stool_02",
+      "metadata_source": "https://api.polyhaven.com/info/metal_stool_02",
+      "license": "CC0-1.0"
+    },
+    "modular_street_seating": {
+      "name": "Modular Street Seating",
+      "authors": {
+        "Stuart Attenborrow": "All"
+      },
+      "source": "https://polyhaven.com/a/modular_street_seating",
+      "metadata_source": "https://api.polyhaven.com/info/modular_street_seating",
+      "license": "CC0-1.0"
+    },
+    "nettle_plant": {
+      "name": "Nettle Plant",
+      "authors": {
+        "Rob Tuytel": "Photography",
+        "Rico Cilliers": "modeling"
+      },
+      "source": "https://polyhaven.com/a/nettle_plant",
+      "metadata_source": "https://api.polyhaven.com/info/nettle_plant",
+      "license": "CC0-1.0"
+    },
+    "old_military_crate": {
+      "name": "Old Military Crate",
+      "authors": {
+        "Jack Mava": "All"
+      },
+      "source": "https://polyhaven.com/a/old_military_crate",
+      "metadata_source": "https://api.polyhaven.com/info/old_military_crate",
+      "license": "CC0-1.0"
+    },
+    "pachira_aquatica_01": {
+      "name": "Pachira Aquatica 01",
+      "authors": {
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
+      },
+      "source": "https://polyhaven.com/a/pachira_aquatica_01",
+      "metadata_source": "https://api.polyhaven.com/info/pachira_aquatica_01",
+      "license": "CC0-1.0"
+    },
+    "planter_box_03": {
+      "name": "Planter Box 03",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/planter_box_03",
+      "metadata_source": "https://api.polyhaven.com/info/planter_box_03",
+      "license": "CC0-1.0"
+    },
+    "portable_searchlight": {
+      "name": "Portable Searchlight",
+      "authors": {
+        "Elijah Cragg": "All"
+      },
+      "source": "https://polyhaven.com/a/portable_searchlight",
+      "metadata_source": "https://api.polyhaven.com/info/portable_searchlight",
+      "license": "CC0-1.0"
+    },
+    "potted_plant_01": {
+      "name": "Potted Plant 01",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/potted_plant_01",
+      "metadata_source": "https://api.polyhaven.com/info/potted_plant_01",
+      "license": "CC0-1.0"
+    },
+    "round_wooden_table_02": {
+      "name": "Round Wooden Table 02",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "source": "https://polyhaven.com/a/round_wooden_table_02",
+      "metadata_source": "https://api.polyhaven.com/info/round_wooden_table_02",
+      "license": "CC0-1.0"
+    },
+    "side_table_tall_01": {
+      "name": "Side Table Tall 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/side_table_tall_01",
+      "metadata_source": "https://api.polyhaven.com/info/side_table_tall_01",
+      "license": "CC0-1.0"
+    },
+    "street_lamp_01": {
+      "name": "Street Lamp 01",
+      "authors": {
+        "Josh Dean": "All"
+      },
+      "source": "https://polyhaven.com/a/street_lamp_01",
+      "metadata_source": "https://api.polyhaven.com/info/street_lamp_01",
+      "license": "CC0-1.0"
+    },
+    "vintage_day_bed": {
+      "name": "Vintage Day Bed",
+      "authors": {
+        "Aron \u0141yczek": "All"
+      },
+      "source": "https://polyhaven.com/a/vintage_day_bed",
+      "metadata_source": "https://api.polyhaven.com/info/vintage_day_bed",
+      "license": "CC0-1.0"
+    },
+    "vintage_spacecraft_instrument": {
+      "name": "Vintage Spacecraft Instrument",
+      "authors": {
+        "Micha\u0142 Wi\u015bniewski": "All"
+      },
+      "source": "https://polyhaven.com/a/vintage_spacecraft_instrument",
+      "metadata_source": "https://api.polyhaven.com/info/vintage_spacecraft_instrument",
+      "license": "CC0-1.0"
+    },
+    "anti_skid_tiles": {
+      "name": "Anti Skid Tiles",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source": "https://polyhaven.com/a/anti_skid_tiles",
+      "metadata_source": "https://api.polyhaven.com/info/anti_skid_tiles",
+      "license": "CC0-1.0"
+    },
+    "blue_metal_plate": {
+      "name": "Blue Metal Plate",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/blue_metal_plate",
+      "metadata_source": "https://api.polyhaven.com/info/blue_metal_plate",
+      "license": "CC0-1.0"
+    },
+    "dashed_anti_skid_tiles": {
+      "name": "Dashed Anti Skid Tiles",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source": "https://polyhaven.com/a/dashed_anti_skid_tiles",
+      "metadata_source": "https://api.polyhaven.com/info/dashed_anti_skid_tiles",
+      "license": "CC0-1.0"
+    },
+    "forrest_ground_01": {
+      "name": "Forest Ground 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/forrest_ground_01",
+      "metadata_source": "https://api.polyhaven.com/info/forrest_ground_01",
+      "license": "CC0-1.0"
+    },
+    "hangar_concrete_floor": {
+      "name": "Hangar Concrete Floor",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "source": "https://polyhaven.com/a/hangar_concrete_floor",
+      "metadata_source": "https://api.polyhaven.com/info/hangar_concrete_floor",
+      "license": "CC0-1.0"
+    },
+    "herringbone_parquet": {
+      "name": "Herringbone Parquet",
+      "authors": {
+        "Jenelle van Heerden": "Processing",
+        "Sergej Majboroda": "Photography"
+      },
+      "source": "https://polyhaven.com/a/herringbone_parquet",
+      "metadata_source": "https://api.polyhaven.com/info/herringbone_parquet",
+      "license": "CC0-1.0"
+    },
+    "hexagonal_concrete_paving": {
+      "name": "Hexagonal Concrete Paving",
+      "authors": {
+        "Stephan Seeliger": "All"
+      },
+      "source": "https://polyhaven.com/a/hexagonal_concrete_paving",
+      "metadata_source": "https://api.polyhaven.com/info/hexagonal_concrete_paving",
+      "license": "CC0-1.0"
+    },
+    "laminate_floor": {
+      "name": "Laminate Floor",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "source": "https://polyhaven.com/a/laminate_floor",
+      "metadata_source": "https://api.polyhaven.com/info/laminate_floor",
+      "license": "CC0-1.0"
+    },
+    "large_grey_tiles": {
+      "name": "Large Grey Tiles",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/large_grey_tiles",
+      "metadata_source": "https://api.polyhaven.com/info/large_grey_tiles",
+      "license": "CC0-1.0"
+    },
+    "leafy_grass": {
+      "name": "Leafy Grass",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "source": "https://polyhaven.com/a/leafy_grass",
+      "metadata_source": "https://api.polyhaven.com/info/leafy_grass",
+      "license": "CC0-1.0"
+    },
+    "long_white_tiles": {
+      "name": "Long White Tiles",
+      "authors": {
+        "Jenelle van Heerden": "processing",
+        "Sergej Majboroda": "photography"
+      },
+      "source": "https://polyhaven.com/a/long_white_tiles",
+      "metadata_source": "https://api.polyhaven.com/info/long_white_tiles",
+      "license": "CC0-1.0"
+    },
+    "metal_grate_rusty": {
+      "name": "Metal Grate Rusty",
+      "authors": {
+        "Rob Tuytel": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "source": "https://polyhaven.com/a/metal_grate_rusty",
+      "metadata_source": "https://api.polyhaven.com/info/metal_grate_rusty",
+      "license": "CC0-1.0"
+    },
+    "metal_plate": {
+      "name": "Metal Plate",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/metal_plate",
+      "metadata_source": "https://api.polyhaven.com/info/metal_plate",
+      "license": "CC0-1.0"
+    },
+    "metal_plate_02": {
+      "name": "Metal Plate 02",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/metal_plate_02",
+      "metadata_source": "https://api.polyhaven.com/info/metal_plate_02",
+      "license": "CC0-1.0"
+    },
+    "painted_metal_shutter": {
+      "name": "Painted Metal Shutter",
+      "authors": {
+        "Dario Barresi": "Baking",
+        "Rico Cilliers": "Processing ",
+        "Charlotte Baglioni": "Photography"
+      },
+      "source": "https://polyhaven.com/a/painted_metal_shutter",
+      "metadata_source": "https://api.polyhaven.com/info/painted_metal_shutter",
+      "license": "CC0-1.0"
+    },
+    "rock_boulder_dry": {
+      "name": "Rock Boulder Dry",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "source": "https://polyhaven.com/a/rock_boulder_dry",
+      "metadata_source": "https://api.polyhaven.com/info/rock_boulder_dry",
+      "license": "CC0-1.0"
+    },
+    "roof_slates_02": {
+      "name": "Roof Slates 02",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/roof_slates_02",
+      "metadata_source": "https://api.polyhaven.com/info/roof_slates_02",
+      "license": "CC0-1.0"
+    },
+    "rubber_tiles": {
+      "name": "Rubber Tiles",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source": "https://polyhaven.com/a/rubber_tiles",
+      "metadata_source": "https://api.polyhaven.com/info/rubber_tiles",
+      "license": "CC0-1.0"
+    },
+    "smooth_concrete_floor": {
+      "name": "Smooth Concrete Floor",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "source": "https://polyhaven.com/a/smooth_concrete_floor",
+      "metadata_source": "https://api.polyhaven.com/info/smooth_concrete_floor",
+      "license": "CC0-1.0"
+    },
+    "white_oak_veneer": {
+      "name": "White Oak Veneer",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "source": "https://polyhaven.com/a/white_oak_veneer",
+      "metadata_source": "https://api.polyhaven.com/info/white_oak_veneer",
+      "license": "CC0-1.0"
+    },
+    "Megaphone_01": {
+      "name": "Megaphone 01",
+      "authors": {
+        "Ethan Simon-Law": "All"
+      },
+      "source": "https://polyhaven.com/a/Megaphone_01",
+      "metadata_source": "https://api.polyhaven.com/info/Megaphone_01",
+      "license": "CC0-1.0"
+    },
+    "antique_ceramic_vase_01": {
+      "name": "Antique Ceramic Vase 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/antique_ceramic_vase_01",
+      "metadata_source": "https://api.polyhaven.com/info/antique_ceramic_vase_01",
+      "license": "CC0-1.0"
+    },
+    "binder_notebook": {
+      "name": "Binder Notebook",
+      "authors": {
+        "DaDrood": "All"
+      },
+      "source": "https://polyhaven.com/a/binder_notebook",
+      "metadata_source": "https://api.polyhaven.com/info/binder_notebook",
+      "license": "CC0-1.0"
+    },
+    "book_encyclopedia_set_01": {
+      "name": "Book Encyclopedia Set 01",
+      "authors": {
+        "John Malcolm": "All"
+      },
+      "source": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "metadata_source": "https://api.polyhaven.com/info/book_encyclopedia_set_01",
+      "license": "CC0-1.0"
+    },
+    "boulder_01": {
+      "name": "Boulder 01",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/boulder_01",
+      "metadata_source": "https://api.polyhaven.com/info/boulder_01",
+      "license": "CC0-1.0"
+    },
+    "brass_diya_lantern": {
+      "name": "Brass Diya Lantern",
+      "authors": {
+        "Bhargav Kubal": "All"
+      },
+      "source": "https://polyhaven.com/a/brass_diya_lantern",
+      "metadata_source": "https://api.polyhaven.com/info/brass_diya_lantern",
+      "license": "CC0-1.0"
+    },
+    "celandine_01": {
+      "name": "Celandine 01",
+      "authors": {
+        "Rob Tuytel": "Photography",
+        "Rico Cilliers": "modeling"
+      },
+      "source": "https://polyhaven.com/a/celandine_01",
+      "metadata_source": "https://api.polyhaven.com/info/celandine_01",
+      "license": "CC0-1.0"
+    },
+    "ceramic_vase_02": {
+      "name": "Ceramic Vase 02",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/ceramic_vase_02",
+      "metadata_source": "https://api.polyhaven.com/info/ceramic_vase_02",
+      "license": "CC0-1.0"
+    },
+    "dandelion_01": {
+      "name": "Dandelion 01",
+      "authors": {
+        "Rob Tuytel": "Photography",
+        "Rico Cilliers": "Modeling"
+      },
+      "source": "https://polyhaven.com/a/dandelion_01",
+      "metadata_source": "https://api.polyhaven.com/info/dandelion_01",
+      "license": "CC0-1.0"
+    },
+    "fern_02": {
+      "name": "Fern 02",
+      "authors": {
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
+      },
+      "source": "https://polyhaven.com/a/fern_02",
+      "metadata_source": "https://api.polyhaven.com/info/fern_02",
+      "license": "CC0-1.0"
+    },
+    "filmstrip_projector_8mm": {
+      "name": "Filmstrip Projector 8mm",
+      "authors": {
+        "PeterM": "All"
+      },
+      "source": "https://polyhaven.com/a/filmstrip_projector_8mm",
+      "metadata_source": "https://api.polyhaven.com/info/filmstrip_projector_8mm",
+      "license": "CC0-1.0"
+    },
+    "flood_lights": {
+      "name": "Flood Lights",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/flood_lights",
+      "metadata_source": "https://api.polyhaven.com/info/flood_lights",
+      "license": "CC0-1.0"
+    },
+    "flower_gazania": {
+      "name": "Flower Gazania",
+      "authors": {
+        "James Ray Cock": "modeling",
+        "Jenelle van Heerden": "Photography"
+      },
+      "source": "https://polyhaven.com/a/flower_gazania",
+      "metadata_source": "https://api.polyhaven.com/info/flower_gazania",
+      "license": "CC0-1.0"
+    },
+    "football": {
+      "name": "Football",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source": "https://polyhaven.com/a/football",
+      "metadata_source": "https://api.polyhaven.com/info/football",
+      "license": "CC0-1.0"
+    },
+    "gaming_console": {
+      "name": "Gaming Console",
+      "authors": {
+        "Sean Buckley": "All"
+      },
+      "source": "https://polyhaven.com/a/gaming_console",
+      "metadata_source": "https://api.polyhaven.com/info/gaming_console",
+      "license": "CC0-1.0"
+    },
+    "grass_medium_01": {
+      "name": "Grass Medium 01",
+      "authors": {
+        "Rob Tuytel": "Photography",
+        "Rico Cilliers": "Modeling"
+      },
+      "source": "https://polyhaven.com/a/grass_medium_01",
+      "metadata_source": "https://api.polyhaven.com/info/grass_medium_01",
+      "license": "CC0-1.0"
+    },
+    "horse_statue_01": {
+      "name": "Horse Statue 01",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/horse_statue_01",
+      "metadata_source": "https://api.polyhaven.com/info/horse_statue_01",
+      "license": "CC0-1.0"
+    },
+    "korean_public_payphone_01": {
+      "name": "Korean Public Payphone 01",
+      "authors": {
+        "UM JOORIN": "All"
+      },
+      "source": "https://polyhaven.com/a/korean_public_payphone_01",
+      "metadata_source": "https://api.polyhaven.com/info/korean_public_payphone_01",
+      "license": "CC0-1.0"
+    },
+    "lightbulb_led": {
+      "name": "Lightbulb Led",
+      "authors": {
+        "Josh Dean": "All"
+      },
+      "source": "https://polyhaven.com/a/lightbulb_led",
+      "metadata_source": "https://api.polyhaven.com/info/lightbulb_led",
+      "license": "CC0-1.0"
+    },
+    "marble_bust_01": {
+      "name": "Marble Bust 01",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/marble_bust_01",
+      "metadata_source": "https://api.polyhaven.com/info/marble_bust_01",
+      "license": "CC0-1.0"
+    },
+    "painted_wooden_bench": {
+      "name": "Painted Wooden Bench",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "source": "https://polyhaven.com/a/painted_wooden_bench",
+      "metadata_source": "https://api.polyhaven.com/info/painted_wooden_bench",
+      "license": "CC0-1.0"
+    },
+    "painted_wooden_cabinet": {
+      "name": "Painted Wooden Cabinet",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "source": "https://polyhaven.com/a/painted_wooden_cabinet",
+      "metadata_source": "https://api.polyhaven.com/info/painted_wooden_cabinet",
+      "license": "CC0-1.0"
+    },
+    "periwinkle_plant": {
+      "name": "Periwinkle Plant",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source": "https://polyhaven.com/a/periwinkle_plant",
+      "metadata_source": "https://api.polyhaven.com/info/periwinkle_plant",
+      "license": "CC0-1.0"
+    },
+    "plastic_bottle_gallon": {
+      "name": "Plastic Bottle Gallon",
+      "authors": {
+        "Rahul Chaudhary": "All"
+      },
+      "source": "https://polyhaven.com/a/plastic_bottle_gallon",
+      "metadata_source": "https://api.polyhaven.com/info/plastic_bottle_gallon",
+      "license": "CC0-1.0"
+    },
+    "plastic_crate_02": {
+      "name": "Plastic Crate 02",
+      "authors": {
+        "Fabi_G": "All"
+      },
+      "source": "https://polyhaven.com/a/plastic_crate_02",
+      "metadata_source": "https://api.polyhaven.com/info/plastic_crate_02",
+      "license": "CC0-1.0"
+    },
+    "potted_plant_02": {
+      "name": "Potted Plant 02",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/potted_plant_02",
+      "metadata_source": "https://api.polyhaven.com/info/potted_plant_02",
+      "license": "CC0-1.0"
+    },
+    "rock_moss_set_01": {
+      "name": "Rock Moss Set 01",
+      "authors": {
+        "Kless Gyzen": "All"
+      },
+      "source": "https://polyhaven.com/a/rock_moss_set_01",
+      "metadata_source": "https://api.polyhaven.com/info/rock_moss_set_01",
+      "license": "CC0-1.0"
+    },
+    "security_camera_02": {
+      "name": "Security Camera 02",
+      "authors": {
+        "Garrison Gager": "Modeling & Texturing",
+        "Yann Kervran": "Rigging"
+      },
+      "source": "https://polyhaven.com/a/security_camera_02",
+      "metadata_source": "https://api.polyhaven.com/info/security_camera_02",
+      "license": "CC0-1.0"
+    },
+    "shrub_01": {
+      "name": "Shrub 01",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/shrub_01",
+      "metadata_source": "https://api.polyhaven.com/info/shrub_01",
+      "license": "CC0-1.0"
+    },
+    "shrub_02": {
+      "name": "Shrub 02",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/shrub_02",
+      "metadata_source": "https://api.polyhaven.com/info/shrub_02",
+      "license": "CC0-1.0"
+    },
+    "shrub_04": {
+      "name": "Shrub 04",
+      "authors": {
+        "Rico Cilliers": "All"
+      },
+      "source": "https://polyhaven.com/a/shrub_04",
+      "metadata_source": "https://api.polyhaven.com/info/shrub_04",
+      "license": "CC0-1.0"
+    },
+    "spray_paint_bottles": {
+      "name": "Spray Paint Bottles",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/spray_paint_bottles",
+      "metadata_source": "https://api.polyhaven.com/info/spray_paint_bottles",
+      "license": "CC0-1.0"
+    },
+    "television_02": {
+      "name": "Television 02",
+      "authors": {
+        "Benny Weimer": "All"
+      },
+      "source": "https://polyhaven.com/a/television_02",
+      "metadata_source": "https://api.polyhaven.com/info/television_02",
+      "license": "CC0-1.0"
+    },
+    "tree_stump_01": {
+      "name": "Tree Stump 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/tree_stump_01",
+      "metadata_source": "https://api.polyhaven.com/info/tree_stump_01",
+      "license": "CC0-1.0"
+    },
+    "vintage_grandfather_clock_01": {
+      "name": "Vintage Grandfather Clock 01",
+      "authors": {
+        "Yann Kervran": "Rigging",
+        "James Ray Cock": "Modeling & Texturing"
+      },
+      "source": "https://polyhaven.com/a/vintage_grandfather_clock_01",
+      "metadata_source": "https://api.polyhaven.com/info/vintage_grandfather_clock_01",
+      "license": "CC0-1.0"
+    },
+    "vintage_radio_transceiver": {
+      "name": "Vintage Radio Transceiver",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "source": "https://polyhaven.com/a/vintage_radio_transceiver",
+      "metadata_source": "https://api.polyhaven.com/info/vintage_radio_transceiver",
+      "license": "CC0-1.0"
+    },
+    "vintage_video_camera": {
+      "name": "Vintage Video Camera",
+      "authors": {
+        "James Ray Cock": "Textures",
+        "Jenelle van Heerden": "Photography & Model"
+      },
+      "source": "https://polyhaven.com/a/vintage_video_camera",
+      "metadata_source": "https://api.polyhaven.com/info/vintage_video_camera",
+      "license": "CC0-1.0"
+    },
+    "watering_can_metal_01": {
+      "name": "Watering Can Metal 01",
+      "authors": {
+        "Charles Nderitu": "All"
+      },
+      "source": "https://polyhaven.com/a/watering_can_metal_01",
+      "metadata_source": "https://api.polyhaven.com/info/watering_can_metal_01",
+      "license": "CC0-1.0"
+    },
+    "wooden_barrels_01": {
+      "name": "Wooden Barrels 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/wooden_barrels_01",
+      "metadata_source": "https://api.polyhaven.com/info/wooden_barrels_01",
+      "license": "CC0-1.0"
+    },
+    "wooden_crate_01": {
+      "name": "Wooden Crate 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/wooden_crate_01",
+      "metadata_source": "https://api.polyhaven.com/info/wooden_crate_01",
+      "license": "CC0-1.0"
+    },
+    "wooden_lantern_01": {
+      "name": "Wooden Lantern 01",
+      "authors": {
+        "James Ray Cock": "All"
+      },
+      "source": "https://polyhaven.com/a/wooden_lantern_01",
+      "metadata_source": "https://api.polyhaven.com/info/wooden_lantern_01",
+      "license": "CC0-1.0"
+    },
+    "coast_sand_01": {
+      "name": "Coast Sand 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/coast_sand_01",
+      "metadata_source": "https://api.polyhaven.com/info/coast_sand_01",
+      "license": "CC0-1.0"
+    },
+    "farm_furrows": {
+      "name": "Farm Furrows",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source": "https://polyhaven.com/a/farm_furrows",
+      "metadata_source": "https://api.polyhaven.com/info/farm_furrows",
+      "license": "CC0-1.0"
+    },
+    "farm_soil": {
+      "name": "Farm Soil",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source": "https://polyhaven.com/a/farm_soil",
+      "metadata_source": "https://api.polyhaven.com/info/farm_soil",
+      "license": "CC0-1.0"
+    },
+    "flower_scattered_dirt": {
+      "name": "Flower Scattered Dirt",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "source": "https://polyhaven.com/a/flower_scattered_dirt",
+      "metadata_source": "https://api.polyhaven.com/info/flower_scattered_dirt",
+      "license": "CC0-1.0"
+    },
+    "forest_floor": {
+      "name": "Forest Floor",
+      "authors": {
+        "eye-candy.xyz": "All"
+      },
+      "source": "https://polyhaven.com/a/forest_floor",
+      "metadata_source": "https://api.polyhaven.com/info/forest_floor",
+      "license": "CC0-1.0"
+    },
+    "forest_leaves_02": {
+      "name": "Forest Leaves 02",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/forest_leaves_02",
+      "metadata_source": "https://api.polyhaven.com/info/forest_leaves_02",
+      "license": "CC0-1.0"
+    },
+    "mud_forest": {
+      "name": "Mud Forest",
+      "authors": {
+        "eye-candy.xyz": "All"
+      },
+      "source": "https://polyhaven.com/a/mud_forest",
+      "metadata_source": "https://api.polyhaven.com/info/mud_forest",
+      "license": "CC0-1.0"
+    },
+    "sparse_grass": {
+      "name": "Sparse Grass",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "source": "https://polyhaven.com/a/sparse_grass",
+      "metadata_source": "https://api.polyhaven.com/info/sparse_grass",
+      "license": "CC0-1.0"
+    },
+    "wood_chip_path": {
+      "name": "Wood Chip Path",
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "source": "https://polyhaven.com/a/wood_chip_path",
+      "metadata_source": "https://api.polyhaven.com/info/wood_chip_path",
+      "license": "CC0-1.0"
+    }
+  }
+}

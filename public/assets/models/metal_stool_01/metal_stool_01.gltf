@@ -1,0 +1,240 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 13476,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 3062,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 3062,
+      "max": [
+        13033,
+        32767,
+        13137
+      ],
+      "min": [
+        -13033,
+        -32767,
+        -13137
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 3062,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 26952,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 5089,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 13476
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 26952,
+      "byteLength": 12248,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 5092,
+          "byteLength": 5940,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 3062
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 39200,
+      "byteLength": 24496,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 11032,
+          "byteLength": 13992,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 3062
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 63696,
+      "byteLength": 12248,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 25024,
+          "byteLength": 9047,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 3062
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "metal_stool_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/metal_stool_01_nor_gl_1k.webp"
+    },
+    {
+      "name": "metal_stool_01_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/metal_stool_01_diff_1k.webp"
+    },
+    {
+      "name": "metal_stool_01_metal-metal_stool_01_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/metal_stool_01_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "metal_stool_01.bin",
+      "byteLength": 34072
+    },
+    {
+      "byteLength": 75944,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "metal_stool_01",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cylinder.010",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "metal_stool_01",
+      "translation": [
+        -7.450580596923828e-9,
+        0.4415682600811124,
+        -0.00004929304122924805
+      ],
+      "scale": [
+        0.4411382032558322,
+        0.4411382032558322,
+        0.4411382032558322
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

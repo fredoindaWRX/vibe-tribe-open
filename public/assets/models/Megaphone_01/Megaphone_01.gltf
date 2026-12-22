@@ -1,0 +1,240 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 42780,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 9537,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 9537,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 9537,
+      "max": [
+        32767,
+        26527,
+        20194
+      ],
+      "min": [
+        -32767,
+        -26527,
+        -20194
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 85560,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 15526,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 42780
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 85560,
+      "byteLength": 38148,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 15528,
+          "byteLength": 18203,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 9537
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 123708,
+      "byteLength": 76296,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 33732,
+          "byteLength": 46493,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 9537
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 200004,
+      "byteLength": 76296,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 80228,
+          "byteLength": 44033,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 9537
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "Megaphone_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/Megaphone_01_nor_gl_1k.webp"
+    },
+    {
+      "name": "Megaphone_01_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/Megaphone_01_diff_1k.webp"
+    },
+    {
+      "name": "Megaphone_01_metallic-Megaphone_01_roughness",
+      "mimeType": "image/webp",
+      "uri": "textures/Megaphone_01_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Megaphone_01.bin",
+      "byteLength": 124264
+    },
+    {
+      "byteLength": 276300,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "Megaphone_01",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Polsen MP-25 LP",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "TEXCOORD_0": 2,
+            "POSITION": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Megaphone_01",
+      "translation": [
+        -0.04278029501438141,
+        -0.035554494708776474,
+        0.00006565079092979431
+      ],
+      "scale": [
+        0.1853327602148056,
+        0.1853327602148056,
+        0.1853327602148056
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 20592,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 3681,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 3681,
+      "max": [
+        19846,
+        32767,
+        15077
+      ],
+      "min": [
+        -19846,
+        -32767,
+        -15077
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 3681,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 41184,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 7942,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 20592
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 41184,
+      "byteLength": 14724,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 7944,
+          "byteLength": 6837,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 3681
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 55908,
+      "byteLength": 29448,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 14784,
+          "byteLength": 17604,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 3681
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 85356,
+      "byteLength": 14724,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 32388,
+          "byteLength": 11423,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 3681
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "plastic_bottle_gallon_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/plastic_bottle_gallon_nor_gl_1k.webp"
+    },
+    {
+      "name": "plastic_bottle_gallon_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/plastic_bottle_gallon_diff_1k.webp"
+    },
+    {
+      "name": "plastic_bottle_gallon_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/plastic_bottle_gallon_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "plastic_bottle_gallon.bin",
+      "byteLength": 43812
+    },
+    {
+      "byteLength": 100080,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "plastic_bottle_gallon",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "plastic_gallon_01",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "plastic_bottle_gallon",
+      "translation": [
+        -0.004695277661085129,
+        0.1371305520297028,
+        -0.0018398910760879517
+      ],
+      "scale": [
+        0.13723716785898432,
+        0.13723716785898432,
+        0.13723716785898432
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

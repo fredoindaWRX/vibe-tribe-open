@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1d23">
+<title>Interior Atlas · Vibe Tribe</title>
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+ "three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+ "three/tsl":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+ "@dgreenheck/ez-tree":"https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js"}}</script>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e4eeeb;background:#0a1d23;font-synthesis:none;--muted:#92aaa9;--edge:#2a4146;--gold:#e6c98e}
+*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}button{border:1px solid var(--edge);background:#132b31;color:#dae6e2;border-radius:7px;padding:9px 12px;transition:background .15s,border-color .15s}button:hover{background:#203b40;border-color:#587174}button[aria-pressed="true"]{background:#decb9e;color:#14272b;border-color:#decb9e}header{height:93px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 30px;border-bottom:1px solid var(--edge);background:#10252b}.brand{display:flex;align-items:center;gap:16px}.brand svg{color:var(--gold)}h1{font-size:21px;line-height:1.25;font-weight:520;letter-spacing:-.5px;margin:0}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2.4px;color:var(--gold);margin:0 0 6px}.subtitle{font-size:12px;margin:6px 0 0;color:var(--muted)}.tier{display:flex;align-items:center;gap:8px}.tier>span{font-size:11px;color:var(--muted);margin-right:6px}.tier button{font-size:12px;padding:8px 13px}.workspace{height:calc(100dvh - 93px);display:grid;grid-template-columns:minmax(0,1fr) 276px}main{position:relative;min-width:0;overflow:hidden;background:#0a1d23}#scene{display:block;width:100%;height:100%;touch-action:none}.toolbar{position:absolute;z-index:3;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;gap:14px;pointer-events:none}.toolbar>div{display:flex;gap:6px;pointer-events:auto}.toolbar button{font-size:11px;backdrop-filter:blur(12px);background:#10262ce8}.toolbar button[aria-pressed="true"]{background:#decb9e;color:#14272b}.toolbar .zoom{padding:8px 12px;font-size:15px}.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pod-label{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:#10252bed;border:1px solid #456064;border-radius:5px;padding:5px 9px;white-space:nowrap;color:#dbe8e3;box-shadow:0 3px 20px #0003;font-size:10px;letter-spacing:.5px}.pod-label::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--accent)}.pod-label.active{border-color:var(--accent)}.scene-notes{position:absolute;bottom:19px;left:24px;right:24px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;color:#9bb1b0;font-size:11px;line-height:1.6}.scene-notes span{background:#0c2228df;border:1px solid #2a41466b;padding:7px 10px;border-radius:5px}.scene-notes kbd{font:10px inherit;color:#c5d6d0}aside{overflow:auto;background:#10252b;border-left:1px solid var(--edge);padding:23px 19px}.section-label{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:#8ea8a6;margin:0 0 12px}.trade-list{display:grid;gap:4px}.trade{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:7px;text-align:left;background:transparent;border-color:transparent;padding:9px 8px;font-size:12px}.trade.active{background:#1c353a;border-color:#3d5659}.number{font-size:10px;font-variant-numeric:tabular-nums;color:#718e8e}.trade-name{display:flex;align-items:center;gap:8px}.swatch{width:6px;height:6px;border-radius:50%;background:var(--accent)}.trade-count{font-size:10px;color:#9eb3b0;font-variant-numeric:tabular-nums}.inspector{border-top:1px solid var(--edge);margin-top:20px;padding-top:21px}.inspector h2{font-size:19px;font-weight:500;letter-spacing:-.4px;margin:0 0 8px}.inspector p{font-size:11px;line-height:1.7;color:#9eb4b1;margin:0 0 15px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:0 0 18px}.stats div{display:flex;flex-direction:column-reverse;gap:4px}.stats dt{font-size:10px;color:#849f9c}.stats dd{margin:0;font-size:20px;font-weight:450;letter-spacing:-.4px;font-variant-numeric:tabular-nums}.stats dd small{font-size:11px;color:#819b99}.options{display:grid;gap:12px;margin:17px 0}.options label{display:flex;align-items:center;gap:9px;font-size:11px;color:#b3c6c0;cursor:pointer}.options input{accent-color:#dbc28d;width:13px;height:13px;margin:0}.legend{display:none;margin:11px 0 17px!important;color:#d6c18a!important}.legend.visible{display:block}.footnote{border-top:1px solid var(--edge);padding-top:15px;margin-top:20px;font-size:10px;line-height:1.7;color:#7e9a98}#status{color:#a5beb2}#loading{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:#0a1d23eb;padding:35px;text-align:center}#loading[hidden]{display:none}.loading-card{max-width:470px}.loading-card b{font-size:20px;font-weight:500}.loading-card p{font-size:13px;line-height:1.7;color:#9cb2b0}#failure{white-space:pre-wrap;text-align:left;overflow-wrap:anywhere;color:#e8baaf;font-size:11px;line-height:1.6}noscript{position:absolute;inset:100px 20px auto;background:#552d2d;padding:20px;z-index:20}
+@media(max-width:900px){header{padding:15px 18px;gap:12px}.brand svg{display:none}.workspace{grid-template-columns:minmax(0,1fr) 220px}aside{padding:21px 13px}.toolbar{left:12px;right:12px}.toolbar button{padding:8px;font-size:10px}.scene-notes{left:12px;right:12px}.scene-notes span:last-child{display:none}.tier>span{display:none}}
+@media(max-width:650px){body{overflow:auto;height:auto}header{height:auto;min-height:100px;align-items:flex-start}.brand{gap:0}h1{font-size:18px}.subtitle{max-width:210px;line-height:1.5;font-size:10px}.tier{gap:4px}.tier button{padding:7px;font-size:10px}.workspace{height:auto;display:block}main{height:64dvh;min-height:400px}aside{border-left:0;border-top:1px solid var(--edge);padding:20px}.trade-list{grid-template-columns:1fr 1fr;gap:5px}.trade{padding:10px 6px}.inspector{margin-top:16px}.stats{grid-template-columns:repeat(4,1fr)}.options{grid-template-columns:1fr 1fr}.toolbar{top:12px}.scene-notes{bottom:12px;font-size:10px}.footnote{margin-top:15px}.pod-label{font-size:8px;padding:4px 6px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="35" height="40" viewBox="0 0 35 40" fill="none" aria-hidden="true"><path d="M4 35V16a13.5 13.5 0 0 1 27 0v19M11 35V17a6.5 6.5 0 0 1 13 0v18M1 35h33" stroke="currentColor" stroke-width="1.5"/></svg><div><p class="eyebrow">Vibe Tribe / Spatial studies</p><h1>Interior atlas</h1><p class="subtitle">Ten trades. One circular workplace.</p></div></div>
+ <div class="tier" aria-label="Interior geometry quality"><span>DETAIL TIER</span><button id="high" aria-pressed="true" type="button">High</button><button id="low" aria-pressed="false" type="button">Low</button></div>
+</header>
+<div class="workspace">
+<main id="stage" aria-label="Interactive 3D interior preview">
+ <canvas id="scene" aria-label="Ten fitted business pods. Drag to orbit, scroll to zoom, or select a trade."></canvas>
+ <div class="toolbar"><div><button id="overview" aria-pressed="true" type="button" title="Show all ten trades (O)">All trades</button><button id="focus" aria-pressed="false" type="button" title="Inspect the selected pod (F)">Inspect</button><button id="eye" aria-pressed="false" type="button" title="View from the selected pod entrance (E)">Eye level</button></div><div><button id="zoom-in" class="zoom" type="button" aria-label="Zoom in">+</button><button id="zoom-out" class="zoom" type="button" aria-label="Zoom out">−</button></div></div>
+ <div id="labels" class="labels"></div>
+ <div class="scene-notes"><span>Drag to orbit · Right-drag to pan · Scroll to zoom</span><span><kbd>O</kbd> overview &nbsp; <kbd>E</kbd> eye level &nbsp; <kbd>1–0</kbd> select trade</span></div>
+ <div id="loading" role="status"><div class="loading-card"><b>Opening the atlas</b><p id="loading-text">Preparing procedural materials and ten fitted interiors…</p><pre id="failure"></pre></div></div>
+</main>
+<aside aria-label="Interior inspection controls">
+ <p class="section-label">Explore the collection</p><nav id="trade-list" class="trade-list" aria-label="Select a trade"></nav>
+ <section class="inspector" aria-labelledby="selected-name"><p class="section-label" id="selected-number">01 / 10</p><h2 id="selected-name">Hydroponics</h2><p id="selected-description"></p><dl class="stats"><div><dt>Triangles</dt><dd id="triangle-count">—</dd></div><div><dt>Interior draw calls</dt><dd id="draw-count">—</dd></div><div><dt>Interior meshes</dt><dd id="mesh-count">—</dd></div><div><dt>Floor blockers</dt><dd id="blocker-count">—</dd></div></dl><p id="budget-note"></p></section>
+ <div class="options"><label><input type="checkbox" id="shell" checked> Glass pod shell</label><label><input type="checkbox" id="blockers"> Collision + clearances</label><label><input type="checkbox" id="show-labels" checked> Trade labels</label></div>
+ <p class="legend" id="legend">Gold: floor blockers · Cyan: 1.6 m door lanes · Rose: mainframe keep-out (r 1.25 m).</p>
+ <div class="footnote"><div id="status" role="status" aria-live="polite">Initializing renderer…</div>Stats cover the interior module only; preview floors, shells and guides are excluded. Local room origins, radius 7.6 m. Empty props isolate the fitted interior.<br>Source: <code>public/js/interiors.js</code></div>
+</aside>
+</div>
+<noscript>This preview needs JavaScript and a browser with WebGPU or WebGL 2 support.</noscript>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const $ = id => document.getElementById(id);
+const trades = [
+ { sector:'farm', name:'Hydroponics', accent:'#a4cf8a', description:'Grow racks, planted trays and seed storage, with a crop dashboard.' },
+ { sector:'media', name:'Broadcast studio', accent:'#dfad9d', description:'Acoustic walls, studio lighting and a media wall for recording and editing.' },
+ { sector:'phone', name:'Device workshop', accent:'#81c4dc', description:'A charging counter and device display, with screens for a connected workspace.' },
+ { sector:'health', name:'Care practice', accent:'#a8dbce', description:'Clean cabinetry, clinical storage and a fitted treatment bench.' },
+ { sector:'calm', name:'Quiet retreat', accent:'#dab993', description:'Timber slats, a water feature and soft cove lighting around a quiet centre.' },
+ { sector:'history', name:'Living archive', accent:'#d8bd7d', description:'Bookcases and display cases bring the archive onto the curved perimeter.' },
+ { sector:'creative', name:'Creative atelier', accent:'#d5a0cb', description:'Acoustic treatment, a mood board and light panels for making and sharing work.' },
+ { sector:'web', name:'Digital studio', accent:'#94aedf', description:'A curved device bar, charging stations and live dashboard screens.' },
+ { sector:'community', name:'Common room', accent:'#e3c982', description:'A noticeboard, shared table and coat hooks make room for the neighbourhood.' },
+ { sector:'tech', name:'Systems lab', accent:'#82c9be', description:'Server racks, animated status lighting and cable trays line the technical workspace.' }
+];
+let renderer, controls, interior, pods = [], tier = 'high', selected = 0, view = 'overview', ready = false;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0a1d23');
+const camera = new THREE.PerspectiveCamera(38, 1, .05, 500);
+const roomRoot = new THREE.Group();
+scene.add(roomRoot);
+scene.add(new THREE.HemisphereLight('#deecf2', '#667269', 2.25));
+const key = new THREE.DirectionalLight('#fff0d6', 3.5); key.position.set(-26,55,28); scene.add(key);
+const fill = new THREE.DirectionalLight('#a5d6e7', 1.5); fill.position.set(32,20,-28); scene.add(fill);
+const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2(), projected = new THREE.Vector3();
+const initialPointer = { x:0, y:0 };
+
+function geometryStats(group) {
+ let triangles = 0, meshes = 0, drawCalls = 0;
+ group.traverse(node => {
+  if (!node.isMesh || !node.geometry) return;
+  meshes++;
+  const geometry = node.geometry, elements = geometry.index ? geometry.index.count : geometry.attributes.position.count;
+  const instances = node.isInstancedMesh ? node.count : 1;
+  triangles += elements / 3 * instances;
+  drawCalls += Array.isArray(node.material) ? Math.max(1, geometry.groups.length) : 1;
+ });
+ return { triangles:Math.round(triangles), meshes, drawCalls };
+}
+function disposeTree(group) {
+ const geometries = new Set(), materials = new Set(), textures = new Set();
+ group.traverse(node => { if (node.geometry) geometries.add(node.geometry); if (node.material) for (const material of [node.material].flat()) materials.add(material); });
+ for (const material of materials) { for (const value of Object.values(material)) if (value && value.isTexture) textures.add(value); material.dispose(); }
+ for (const texture of textures) texture.dispose();
+ for (const geometry of geometries) geometry.dispose();
+}
+function mergedMesh(geometries, material) {
+ const geometry = mergeGeometries(geometries);
+ for (const source of geometries) source.dispose();
+ return new THREE.Mesh(geometry, material);
+}
+function makeShell(accent, wallH) {
+ const group = new THREE.Group(), wall = [], frames = [], curbs = [];
+ const r = 7.6, half = .215, doorH = 2.9;
+ for (let q = 0; q < 4; q++) {
+  const a0 = q * Math.PI / 2 + half, a1 = (q + 1) * Math.PI / 2 - half;
+  wall.push(new THREE.CylinderGeometry(r,r,wallH,28,1,true,Math.PI/2-a1,a1-a0).translate(0,wallH/2,0));
+  curbs.push(new THREE.CylinderGeometry(r+.04,r+.04,.09,28,1,true,Math.PI/2-a1,a1-a0).translate(0,.07,0));
+  for (const angle of [a0,a1]) frames.push(new THREE.CylinderGeometry(.035,.035,wallH,6).translate(Math.cos(angle)*r,wallH/2,Math.sin(angle)*r));
+  const a = q*Math.PI/2;
+  frames.push(new THREE.BoxGeometry(.1,.08,r*Math.sin(half)*2).translate(0,doorH,0).rotateY(-a).translate(Math.cos(a)*r*Math.cos(half),0,Math.sin(a)*r*Math.cos(half)));
+ }
+ group.add(mergedMesh(wall,new THREE.MeshPhysicalMaterial({color:'#c0d8df',transparent:true,opacity:.055,roughness:.28,metalness:.05,side:THREE.DoubleSide,depthWrite:false})));
+ group.add(mergedMesh(frames,new THREE.MeshStandardMaterial({color:'#819a99',roughness:.5,metalness:.3})));
+ group.add(mergedMesh(curbs,new THREE.MeshBasicMaterial({color:accent,side:THREE.DoubleSide,transparent:true,opacity:.45,toneMapped:false})));
+ return group;
+}
+function makeGuides(blockers) {
+ const group = new THREE.Group();
+ const lineMaterial = new THREE.LineBasicMaterial({color:'#edca68',depthTest:false,transparent:true,opacity:.9});
+ const addLine = points => { const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),lineMaterial); line.renderOrder=20; group.add(line); };
+ for (const blocker of blockers) {
+  const points = [];
+  if (blocker.c) {
+   for (let i=0;i<=64;i++) { const a=i/64*Math.PI*2; points.push(new THREE.Vector3(blocker.c[0]+Math.cos(a)*blocker.r,.045,blocker.c[1]+Math.sin(a)*blocker.r)); }
+  } else if (blocker.s) {
+   const [ax,az,bx,bz]=blocker.s, angle=Math.atan2(bz-az,bx-ax);
+   for (let i=0;i<=24;i++) { const a=angle-Math.PI/2+i/24*Math.PI; points.push(new THREE.Vector3(bx+Math.cos(a)*blocker.r,.045,bz+Math.sin(a)*blocker.r)); }
+   for (let i=0;i<=24;i++) { const a=angle+Math.PI/2+i/24*Math.PI; points.push(new THREE.Vector3(ax+Math.cos(a)*blocker.r,.045,az+Math.sin(a)*blocker.r)); }
+   points.push(points[0].clone());
+  }
+  if (points.length) addLine(points);
+ }
+ const laneMaterial = new THREE.MeshBasicMaterial({color:'#75c7d3',transparent:true,opacity:.12,side:THREE.DoubleSide,depthTest:false,toneMapped:false});
+ for (let q=0;q<4;q++) {
+  const lane = new THREE.Mesh(new THREE.PlaneGeometry(1.6,7.6).rotateX(-Math.PI/2).translate(0,.025,3.8).rotateY(q*Math.PI/2),laneMaterial); lane.renderOrder=18; group.add(lane);
+ }
+ const keepout = new THREE.Mesh(new THREE.RingGeometry(1.23,1.27,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#e7a8b1',side:THREE.DoubleSide,depthTest:false,toneMapped:false}));
+ keepout.position.set(-2.6,.05,-2.6); keepout.renderOrder=21; group.add(keepout);
+ group.visible = $('blockers').checked;
+ return group;
+}
+function buildPods() {
+ for (const pod of pods) { roomRoot.remove(pod.root); disposeTree(pod.root); pod.label.remove(); }
+ pods = [];
+ trades.forEach((trade,index) => {
+  const group = new THREE.Group(); group.position.set((index%5-2)*19,0,(Math.floor(index/5)-.5)*22); group.userData.tradeIndex=index;
+  const wallH=4.3+(index%4)*.34;
+  const room={id:'preview-'+trade.sector,name:trade.name,colors:{primary:trade.accent},props:[]};
+  const result=interior(THREE,{room,sector:trade.sector,accent:trade.accent,wallH,r:7.6,seed:100+index,tier});
+  const floor = new THREE.Mesh(new THREE.CylinderGeometry(7.66,7.82,.3,96),new THREE.MeshStandardMaterial({color:'#b8beb6',roughness:.8})); floor.position.y=-.16; group.add(floor);
+  const shell=makeShell(trade.accent,wallH); shell.visible=$('shell').checked;
+  const guides=makeGuides(result.blockers||[]); group.add(result.group,shell,guides); roomRoot.add(group);
+  const label=document.createElement('button'); label.type='button'; label.className='pod-label'; label.style.setProperty('--accent',trade.accent); label.textContent=trade.name; label.setAttribute('aria-label','Inspect '+trade.name); label.onclick=()=>selectTrade(index,true); $('labels').append(label);
+  const stats=geometryStats(result.group);
+  pods.push({root:group,interior:result.group,shell,guides,stats,blockers:result.blockers||[],seats:result.seats||[],label});
+  $('trade-'+index).querySelector('.trade-count').textContent=(stats.triangles/1000).toFixed(1)+'k';
+ });
+ $('high').setAttribute('aria-pressed',String(tier==='high')); $('low').setAttribute('aria-pressed',String(tier==='low'));
+ updateInspector();
+}
+function updateInspector() {
+ if (!pods.length) return;
+ const trade=trades[selected],pod=pods[selected];
+ $('selected-number').textContent=String(selected+1).padStart(2,'0')+' / 10 · '+tier.toUpperCase();
+ $('selected-name').textContent=trade.name; $('selected-description').textContent=trade.description;
+ $('triangle-count').textContent=pod.stats.triangles.toLocaleString(); $('draw-count').textContent=pod.stats.drawCalls;
+ $('mesh-count').textContent=pod.stats.meshes; $('blocker-count').textContent=pod.blockers.length;
+ $('budget-note').textContent=(pod.stats.triangles<20000 && pod.stats.drawCalls<=10 ? 'Within the interior budget.' : 'Review budget: target <20k triangles / ~10 calls.')+' '+pod.seats.length+' seat'+(pod.seats.length===1?'':'s')+' registered.';
+ pods.forEach((p,i)=>{ p.label.classList.toggle('active',i===selected); $('trade-'+i).classList.toggle('active',i===selected); $('trade-'+i).setAttribute('aria-pressed',String(i===selected)); });
+ window.__interiorPreview = {ready,tier,selected:trade.sector,view,pods:pods.map((p,i)=>({sector:trades[i].sector,...p.stats,blockers:p.blockers.length,seats:p.seats.length,metadata:p.interior.userData.interior||null}))};
+}
+function selectTrade(index,inspect=false) { selected=index; if(inspect) setView('focus'); else updateInspector(); }
+function setView(next) {
+ view=next;
+ const centre=pods[selected].root.position;
+ if(view==='overview') {
+  const distance=Math.max(96,96/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect)+22);
+  camera.position.set(0,distance*.7,distance*.77); controls.target.set(0,1,0);
+ } else if(view==='eye') { camera.position.copy(centre).add(new THREE.Vector3(0,1.65,5.5)); controls.target.copy(centre).add(new THREE.Vector3(0,1.65,-1.8)); }
+ else { camera.position.copy(centre).add(new THREE.Vector3(11.8,11.5,14.5)); controls.target.copy(centre).add(new THREE.Vector3(0,1.4,0)); }
+ controls.update();
+ for(const id of ['overview','focus','eye']) $(id).setAttribute('aria-pressed',String(id===view));
+ updateInspector();
+}
+function resize() {
+ const width=$('stage').clientWidth,height=$('stage').clientHeight;
+ renderer.setSize(width,height,false); camera.aspect=width/height; camera.updateProjectionMatrix();
+ if(ready && view==='overview') setView('overview');
+}
+function updateLabels() {
+ const width=$('stage').clientWidth,height=$('stage').clientHeight;
+ for(let i=0;i<pods.length;i++) {
+  const pod=pods[i]; projected.copy(pod.root.position).add(new THREE.Vector3(0,.15,8.8)).project(camera);
+  const visible=$('show-labels').checked && (view==='overview'||i===selected) && projected.z<1 && projected.z>-1 && Math.abs(projected.x)<1 && Math.abs(projected.y)<1;
+  pod.label.hidden=!visible;
+  if(visible) { pod.label.style.left=(projected.x*.5+.5)*width+'px'; pod.label.style.top=(-projected.y*.5+.5)*height+'px'; }
+ }
+}
+trades.forEach((trade,index)=>{
+ const button=document.createElement('button'); button.id='trade-'+index; button.type='button'; button.className='trade'; button.style.setProperty('--accent',trade.accent); button.setAttribute('aria-pressed',String(index===0));
+ const number=document.createElement('span'); number.className='number'; number.textContent=String(index+1).padStart(2,'0');
+ const name=document.createElement('span'); name.className='trade-name'; const swatch=document.createElement('i'); swatch.className='swatch'; swatch.setAttribute('aria-hidden','true'); name.append(swatch,document.createTextNode(trade.name));
+ const count=document.createElement('span'); count.className='trade-count'; count.textContent='—'; button.append(number,name,count); button.onclick=()=>{if(ready)selectTrade(index,true);}; $('trade-list').append(button);
+});
+for(const id of ['overview','focus','eye']) $(id).onclick=()=>{if(ready)setView(id);};
+for(const next of ['high','low']) $(next).onclick=()=>{if(!ready||tier===next)return;tier=next;buildPods();setView(view);};
+$('shell').onchange=()=>pods.forEach(p=>{p.shell.visible=$('shell').checked;});
+$('blockers').onchange=()=>{pods.forEach(p=>{p.guides.visible=$('blockers').checked;});$('legend').classList.toggle('visible',$('blockers').checked);};
+$('zoom-in').onclick=()=>{if(ready){camera.position.sub(controls.target).multiplyScalar(.8).add(controls.target);controls.update();}};
+$('zoom-out').onclick=()=>{if(ready){camera.position.sub(controls.target).multiplyScalar(1.25).add(controls.target);controls.update();}};
+$('scene').addEventListener('pointerdown',event=>{initialPointer.x=event.clientX;initialPointer.y=event.clientY;});
+$('scene').addEventListener('pointerup',event=>{
+ if(!ready || event.button!==0 || Math.hypot(event.clientX-initialPointer.x,event.clientY-initialPointer.y)>5)return;
+ const rect=$('scene').getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);
+ const hit=raycaster.intersectObject(roomRoot,true).find(item=>item.object.isMesh);
+ if(hit){let node=hit.object;while(node&&node.userData.tradeIndex===undefined)node=node.parent;if(node)selectTrade(node.userData.tradeIndex,view==='overview');}
+});
+document.addEventListener('keydown',event=>{
+ if(!ready || event.ctrlKey || event.altKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;
+ const key=event.key.toLowerCase();
+ if(key==='o')setView('overview');else if(key==='f')setView('focus');else if(key==='e')setView('eye');
+ else if(/^[0-9]$/.test(key))selectTrade(key==='0'?9:Number(key)-1,true);
+ else if(key==='b'){$('blockers').checked=!$('blockers').checked;$('blockers').onchange();}
+});
+// Open /tests/interiors_preview.html on a repo-root static origin, or fulfill this
+// HTML at /interiors_preview.html on the existing app origin. Both use same-origin modules.
+try {
+ if(location.protocol==='file:') throw new Error('Open this preview over HTTP: use /tests/interiors_preview.html on a repo-root static origin, or serve this HTML at /interiors_preview.html on the existing app origin. file:// cannot load the local module.');
+ const interiorURL=location.pathname.startsWith('/tests/') ? new URL('../public/js/interiors.js',import.meta.url) : new URL('/js/interiors.js',location.origin);
+ ({interior}=await import(interiorURL.href));
+ renderer=new THREE.WebGPURenderer({canvas:$('scene'),antialias:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5)); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+ await renderer.init();
+ controls=new OrbitControls(camera,$('scene')); controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=.6;controls.maxDistance=260;controls.maxPolarAngle=Math.PI*.52;controls.target.set(0,1,0);
+ buildPods();resize();ready=true;setView('overview');
+ $('loading').hidden=true;$('status').textContent='10 / 10 interiors ready · '+(renderer.backend.isWebGPUBackend?'WebGPU':'WebGL 2 fallback');
+ new ResizeObserver(resize).observe($('stage'));
+ renderer.setAnimationLoop(time=>{
+  controls.update();
+  for(const pod of pods) if(typeof pod.interior.userData.update==='function')pod.interior.userData.update(time/1000);
+  updateLabels();renderer.render(scene,camera);
+ });
+} catch(error) {
+ console.error(error);$('loading-text').textContent='The preview could not finish loading. Open /tests/interiors_preview.html on a repo-root HTTP origin, or serve this HTML at /interiors_preview.html on the existing app origin. Use a browser with WebGPU or WebGL 2.';
+ $('failure').textContent=String(error.stack||error);$('status').textContent='Preview initialization failed';window.__interiorPreview={ready:false,error:String(error)};
+}
+</script>
+</body>
+</html>

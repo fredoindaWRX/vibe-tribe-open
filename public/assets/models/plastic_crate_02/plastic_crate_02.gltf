@@ -1,0 +1,247 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 9540,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 3134,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 3134,
+      "max": [
+        32767,
+        16470,
+        26287
+      ],
+      "min": [
+        -32767,
+        -16470,
+        -26287
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 3134,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 19080,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 3495,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 9540
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 19080,
+      "byteLength": 12536,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3496,
+          "byteLength": 3998,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 3134
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 31616,
+      "byteLength": 25072,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 7496,
+          "byteLength": 13244,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 3134
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 56688,
+      "byteLength": 12536,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 20740,
+          "byteLength": 10098,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 3134
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "plastic_crate_02_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/plastic_crate_02_nor_gl_1k.webp"
+    },
+    {
+      "name": "plastic_crate_02_diff-plastic_crate_02_opacity",
+      "mimeType": "image/webp",
+      "uri": "textures/plastic_crate_02_diff_1k.webp"
+    },
+    {
+      "name": "plastic_crate_02_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/plastic_crate_02_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "plastic_crate_02.bin",
+      "byteLength": 30840
+    },
+    {
+      "byteLength": 69224,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "plastic_crate_02",
+      "alphaMode": "BLEND",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          0.40816283226013184,
+          0,
+          1
+        ],
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cube.002",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "plastic_crate_02",
+      "translation": [
+        0,
+        0.12702862173318863,
+        0
+      ],
+      "scale": [
+        0.2527506947517395,
+        0.2527506947517395,
+        0.2527506947517395
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

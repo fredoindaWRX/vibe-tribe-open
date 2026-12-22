@@ -1,0 +1,241 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 17340,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 5595,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 5595,
+      "max": [
+        18398,
+        32767,
+        19142
+      ],
+      "min": [
+        -18398,
+        -32767,
+        -19142
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 5595,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 34680,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 6191,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 17340
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 34680,
+      "byteLength": 22380,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 6192,
+          "byteLength": 10467,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 5595
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 57060,
+      "byteLength": 44760,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 16660,
+          "byteLength": 23691,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 5595
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 101820,
+      "byteLength": 22380,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 40352,
+          "byteLength": 16602,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 5595
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "gallinera_chair_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/gallinera_chair_nor_gl_1k.webp"
+    },
+    {
+      "name": "gallinera_chair_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/gallinera_chair_diff_1k.webp"
+    },
+    {
+      "name": "gallinera_chair_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/gallinera_chair_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "gallinera_chair.bin",
+      "byteLength": 56956
+    },
+    {
+      "byteLength": 124200,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "gallinera_chair",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cube.021",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "gallinera_chair",
+      "translation": [
+        -0.0005250871181488037,
+        0.5166818201541901,
+        0.03634926676750183
+      ],
+      "scale": [
+        0.5168415009975433,
+        0.5168415009975433,
+        0.5168415009975433
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

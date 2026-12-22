@@ -1,0 +1,240 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 29160,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 9345,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 9345,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 9345,
+      "max": [
+        32767,
+        28135,
+        22538
+      ],
+      "min": [
+        -32767,
+        -28135,
+        -22538
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 58320,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 10748,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 29160
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 58320,
+      "byteLength": 37380,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 10748,
+          "byteLength": 14544,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 9345
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 95700,
+      "byteLength": 74760,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 25292,
+          "byteLength": 48765,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 9345
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 170460,
+      "byteLength": 74760,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 74060,
+          "byteLength": 37597,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 9345
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "industrial_storage_cart_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/industrial_storage_cart_nor_gl_1k.webp"
+    },
+    {
+      "name": "industrial_storage_cart_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/industrial_storage_cart_diff_1k.webp"
+    },
+    {
+      "name": "industrial_storage_cart_metal-industrial_storage_cart_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/industrial_storage_cart_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "industrial_storage_cart.bin",
+      "byteLength": 111660
+    },
+    {
+      "byteLength": 245220,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "industrial_storage_cart",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cube.001",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "TEXCOORD_0": 2,
+            "POSITION": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "industrial_storage_cart",
+      "translation": [
+        2.9802322387695312e-8,
+        0.6906656101346016,
+        2.9802322387695312e-8
+      ],
+      "scale": [
+        0.8016743361949921,
+        0.8016743361949921,
+        0.8016743361949921
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}

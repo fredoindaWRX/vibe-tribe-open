@@ -1,0 +1,240 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 10002,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 2242,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 2242,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 2242,
+      "max": [
+        32767,
+        16618,
+        13725
+      ],
+      "min": [
+        -32767,
+        -16618,
+        -13725
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 20004,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 3796,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 10002
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 20004,
+      "byteLength": 8968,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3796,
+          "byteLength": 4456,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 2242
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 28972,
+      "byteLength": 17936,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 8252,
+          "byteLength": 13425,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 2242
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 46908,
+      "byteLength": 17936,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 21680,
+          "byteLength": 10913,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 2242
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 1,
+      "sampler": 0
+    },
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 2,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "Sofa_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/Sofa_01_nor_gl_1k.webp"
+    },
+    {
+      "name": "Sofa_01_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/Sofa_01_diff_1k.webp"
+    },
+    {
+      "name": "Sofa_01_metallic-Sofa_01_roughness",
+      "mimeType": "image/webp",
+      "uri": "textures/Sofa_01_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Sofa_01.bin",
+      "byteLength": 32596
+    },
+    {
+      "byteLength": 64844,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "Sofa_01",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Line1789534131.002",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "TEXCOORD_0": 2,
+            "POSITION": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Sofa_01",
+      "translation": [
+        0.007242262363433838,
+        0.39767053531249985,
+        -0.032196372747421265
+      ],
+      "scale": [
+        0.7853538393974304,
+        0.7853538393974304,
+        0.7853538393974304
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}
